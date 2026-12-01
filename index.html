@@ -1,73 +1,53 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ViDeR — Same Answer, Different Evidence: Visual Dependence Rewards for Test-Time RL</title>
-  <meta name="description" content="ViDeR: Visual Dependence Rewards for Test-Time Reinforcement Learning in Vision-Language Models." />
+  <meta name="description" content="Official project page for Same Answer, Different Evidence: Visual Dependence Rewards for Test-Time Reinforcement Learning (ViDeR)." />
+  <meta name="citation_title" content="Same Answer, Different Evidence: Visual Dependence Rewards for Test-Time Reinforcement Learning" />
+  <meta name="citation_arxiv_id" content="2611.40308" />
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2611.40308" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
   <style>
     :root {
       --bg: #ffffff;
-      --soft: #f8f6fb;
-      --soft-2: #f1eef6;
+      --band: #faf8fc;
+      --vider-light: #F1EEF6;
+      --vider-tint: #f6f3fa;
       --card: #ffffff;
-      --panel: #faf8fd;
-      --line: #e6e0ef;
-      --line-strong: #d5cae6;
-      --ink: #241e33;
-      --muted: #615970;
-      --faint: #958ea4;
+      --ink: #1f1a2c;
+      --ink-soft: #3a324a;
+      --muted: #605872;
+      --faint: #8e86a0;
+      --line: #e7e1f0;
+      --line-strong: #d4cae4;
       --accent: #75649B;
-      --accent-deep: #55457a;
-      --accent-bright: #8a75b8;
-      --hero-a: #f3effa;
-      --hero-b: #fbf9fe;
-      --chip: #eee7f7;
-      --good: #1f7a4d;
-      --good-soft: #e6f4ec;
-      --bad: #b93a32;
-      --bad-soft: #fbeceb;
-      --amber: #7a5200;
-      --amber-soft: #fcf0cc;
-      --shadow-sm: 0 2px 10px rgba(36, 30, 51, 0.04);
-      --shadow-md: 0 10px 30px rgba(85, 69, 122, 0.08);
-      --shadow-glow: 0 0 0 1px rgba(117, 100, 155, 0.28), 0 12px 32px rgba(117, 100, 155, 0.14);
+      --accent-deep: #58487d;
+      --accent-soft: #e9e3f4;
+      --good: #1f7a4c;
+      --good-bg: #eaf6f0;
+      --good-line: #bfe3cf;
+      --bad: #b43c35;
+      --bad-bg: #fceeed;
+      --bad-line: #f1c6c3;
+      --warn: #8f5714;
+      --warn-bg: #fef4e6;
+      --warn-line: #f3d7ad;
       --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      --serif: Georgia, 'Times New Roman', serif;
+      --serif: 'Newsreader', Georgia, 'Times New Roman', serif;
       --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-      --max: 1120px;
-      --radius: 16px;
-    }
-
-    :root[data-theme="dark"] {
-      --bg: #12101a;
-      --soft: #181523;
-      --soft-2: #211c30;
-      --card: #1a1626;
-      --panel: #1e192b;
-      --line: #2e2842;
-      --line-strong: #41385c;
-      --ink: #f1ecf9;
-      --muted: #aca4be;
-      --faint: #7c7491;
-      --accent: #a692d4;
-      --accent-deep: #c4b3eb;
-      --accent-bright: #bca9e6;
-      --hero-a: #1d182b;
-      --hero-b: #151220;
-      --chip: #29223c;
-      --good: #4ec58a;
-      --good-soft: rgba(78, 197, 138, 0.14);
-      --bad: #f0766d;
-      --bad-soft: rgba(240, 118, 109, 0.14);
-      --amber: #f2c464;
-      --amber-soft: rgba(242, 196, 100, 0.14);
-      --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.25);
-      --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.36);
-      --shadow-glow: 0 0 0 1px rgba(166, 146, 212, 0.35), 0 14px 36px rgba(0, 0, 0, 0.45);
+      --max: 1080px;
+      --radius: 14px;
+      --shadow-xs: 0 1px 3px rgba(31, 26, 44, 0.04);
+      --shadow-sm: 0 4px 18px rgba(48, 38, 74, 0.055);
+      --shadow-md: 0 12px 32px rgba(88, 72, 125, 0.09);
     }
 
     * { box-sizing: border-box; }
@@ -76,218 +56,163 @@
       margin: 0;
       font-family: var(--sans);
       font-size: 16px;
-      line-height: 1.65;
+      line-height: 1.68;
       color: var(--ink);
       background: var(--bg);
       -webkit-font-smoothing: antialiased;
-      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
-    /* Reading progress bar */
+    /* Top reading progress bar */
     .scroll-progress {
       position: fixed;
       top: 0; left: 0;
-      height: 3px;
+      height: 2.5px;
       width: 0%;
-      background: linear-gradient(90deg, var(--accent), var(--accent-bright));
+      background: var(--accent);
       z-index: 200;
       transition: width 0.08s linear;
     }
 
     .container {
       width: 100%;
-      max-width: calc(var(--max) + 64px);
+      max-width: calc(var(--max) + 56px);
       margin: 0 auto;
-      padding: 0 32px;
+      padding: 0 28px;
     }
-    @media (max-width: 699px) {
+    @media (max-width: 640px) {
       .container { padding: 0 18px; }
     }
 
-    a { color: var(--accent); text-decoration: none; transition: color 0.18s ease; }
+    a { color: var(--accent); text-decoration: none; transition: color 0.16s ease; }
     a:hover { color: var(--accent-deep); }
 
-    /* Sticky Header */
+    /* Sticky Editorial Header */
     .site-header {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: color-mix(in srgb, var(--bg) 82%, transparent);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--line);
     }
     .nav-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 60px;
+      height: 58px;
       gap: 16px;
     }
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       color: var(--ink);
       font-weight: 800;
-      letter-spacing: 0.04em;
-      font-size: 15px;
+      font-size: 15.5px;
+      letter-spacing: -0.01em;
     }
-    .brand-icon {
-      width: 28px; height: 28px;
-      border-radius: 8px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-deep));
+    .brand-mark {
+      width: 26px; height: 26px;
+      border-radius: 7px;
+      background: var(--accent);
       color: #fff;
       display: grid;
       place-items: center;
-      font-weight: 800;
+      font-family: var(--serif);
+      font-weight: 600;
       font-size: 15px;
-      box-shadow: 0 3px 10px rgba(117, 100, 155, 0.35);
     }
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 4px;
     }
     .nav-links a {
       color: var(--muted);
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 500;
-      padding: 6px 12px;
-      border-radius: 8px;
-      transition: all 0.18s ease;
+      padding: 6px 11px;
+      border-radius: 7px;
+      transition: all 0.16s ease;
     }
     .nav-links a:hover, .nav-links a.active {
-      color: var(--accent);
-      background: var(--soft-2);
+      color: var(--accent-deep);
+      background: var(--vider-light);
     }
     .nav-right {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
-    .theme-btn {
-      width: 34px; height: 34px;
-      border-radius: 9px;
-      border: 1px solid var(--line);
-      background: var(--card);
-      color: var(--muted);
-      cursor: pointer;
-      display: grid;
-      place-items: center;
-      font-size: 15px;
-      transition: all 0.2s ease;
-    }
-    .theme-btn:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-      transform: rotate(12deg);
-    }
-    .nav-gh {
-      font-size: 13.5px;
+    .nav-btn {
+      font-size: 13px;
       font-weight: 600;
-      color: var(--ink);
+      color: var(--ink-soft);
       padding: 6px 12px;
-      border-radius: 9px;
+      border-radius: 8px;
       border: 1px solid var(--line);
-      background: var(--card);
-      transition: all 0.18s ease;
+      background: #fff;
+      transition: all 0.16s ease;
     }
-    .nav-gh:hover {
+    .nav-btn:hover {
       border-color: var(--accent);
-      color: var(--accent);
-      transform: translateY(-1px);
+      color: var(--accent-deep);
+      background: var(--vider-tint);
     }
-    @media (max-width: 780px) {
+    @media (max-width: 820px) {
       .nav-links { display: none; }
     }
 
-    /* Hero */
-    .hero-wrap { padding: 28px 0 18px; }
+    /* Editorial Hero */
     .hero {
-      position: relative;
-      overflow: hidden;
-      border-radius: 20px;
-      border: 1px solid var(--line);
-      background: linear-gradient(145deg, var(--hero-a), var(--hero-b));
-      padding: 52px 36px 40px;
+      padding: 58px 0 38px;
       text-align: center;
-      box-shadow: var(--shadow-sm);
+      background: radial-gradient(ellipse 80% 55% at 50% 0%, #f4f0fa 0%, rgba(255,255,255,0) 100%);
     }
-    .hero::before, .hero::after {
-      content: '';
-      position: absolute;
-      border-radius: 50%;
-      pointer-events: none;
-      filter: blur(55px);
-      opacity: 0.42;
-      animation: floatBlob 11s ease-in-out infinite alternate;
-    }
-    .hero::before {
-      width: 340px; height: 340px;
-      background: radial-gradient(circle, rgba(117, 100, 155, 0.28), transparent 70%);
-      top: -120px; left: -90px;
-    }
-    .hero::after {
-      width: 320px; height: 320px;
-      background: radial-gradient(circle, rgba(148, 125, 199, 0.24), transparent 70%);
-      bottom: -130px; right: -80px;
-      animation-delay: -5s;
-    }
-    @keyframes floatBlob {
-      0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(24px, 18px) scale(1.08); }
-    }
-    .hero > * { position: relative; z-index: 1; }
-
-    .hero-badge {
+    .eyebrow-pill {
       display: inline-flex;
       align-items: center;
       gap: 8px;
       padding: 5px 14px;
       border-radius: 999px;
-      background: var(--card);
-      border: 1px solid var(--line);
+      background: var(--vider-light);
+      border: 1px solid var(--line-strong);
+      color: var(--accent-deep);
       font-size: 12.5px;
       font-weight: 600;
-      color: var(--accent);
-      margin-bottom: 16px;
-      box-shadow: var(--shadow-sm);
+      letter-spacing: 0.01em;
+      margin-bottom: 18px;
     }
-    .hero-badge .dot {
-      width: 7px; height: 7px;
+    .eyebrow-pill .dot {
+      width: 6px; height: 6px;
       border-radius: 50%;
       background: var(--accent);
-      animation: pulseDot 2s infinite;
     }
-    @keyframes pulseDot {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(117, 100, 155, 0.55); }
-      50% { box-shadow: 0 0 0 6px rgba(117, 100, 155, 0); }
+    .hero-title {
+      margin: 0 auto;
+      max-width: 920px;
+      font-family: var(--serif);
+      font-size: clamp(2.05rem, 4.1vw, 3.15rem);
+      font-weight: 600;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      color: var(--ink);
     }
-
-    .hero h1 {
-      margin: 0;
-      font-size: clamp(2.8rem, 7.6vw, 5.4rem);
-      font-weight: 800;
-      letter-spacing: -0.04em;
-      line-height: 1.02;
-      background: linear-gradient(135deg, var(--ink) 35%, var(--accent));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+    .hero-title .vider-tag {
+      color: var(--accent);
+      font-weight: 600;
     }
-    .hero-subtitle {
-      margin: 14px auto 0;
-      max-width: 780px;
-      font-size: clamp(1.06rem, 2vw, 1.32rem);
-      font-weight: 500;
-      color: var(--muted);
-      line-height: 1.45;
+    .hero-title em {
+      font-style: italic;
+      color: var(--accent-deep);
     }
 
+    /* CVPR Conventional Author Block */
     .authors {
-      margin: 22px auto 0;
-      max-width: 760px;
-      font-size: 15px;
+      margin: 24px auto 0;
+      max-width: 780px;
+      font-size: 15.5px;
       line-height: 1.85;
       color: var(--ink);
     }
@@ -295,20 +220,31 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 4px 20px;
+      gap: 2px 22px;
     }
     .author-name { font-weight: 500; }
-    .author-name a { color: var(--ink); border-bottom: 1px dashed var(--line-strong); }
-    .author-name a:hover { color: var(--accent); border-bottom-color: var(--accent); }
-    .authors sup { color: var(--accent); font-weight: 600; font-size: 0.72em; margin-left: 1px; }
-
+    .author-name a {
+      color: var(--ink);
+      border-bottom: 1px solid var(--line-strong);
+      padding-bottom: 1px;
+    }
+    .author-name a:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+    .authors sup {
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.72em;
+      margin-left: 1px;
+    }
     .affiliations {
       margin-top: 8px;
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
       gap: 4px 22px;
-      font-size: 13.5px;
+      font-size: 14px;
       color: var(--muted);
     }
     .affiliations sup { color: var(--accent); font-weight: 600; margin-right: 2px; }
@@ -318,6 +254,7 @@
       color: var(--faint);
     }
 
+    /* Hero Action Buttons */
     .hero-actions {
       margin-top: 26px;
       display: flex;
@@ -328,257 +265,394 @@
     .btn {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 10px 18px;
-      border-radius: 11px;
+      gap: 8px;
+      padding: 9.5px 18px;
+      border-radius: 10px;
       font-size: 14px;
       font-weight: 600;
-      border: 1px solid var(--line);
-      background: var(--card);
+      border: 1px solid var(--line-strong);
+      background: #fff;
       color: var(--ink);
       cursor: pointer;
-      transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
-      box-shadow: var(--shadow-sm);
+      transition: all 0.18s ease;
+      box-shadow: var(--shadow-xs);
     }
     .btn:hover {
-      transform: translateY(-2px);
+      transform: translateY(-1px);
       border-color: var(--accent);
-      color: var(--accent);
-      box-shadow: var(--shadow-md);
+      color: var(--accent-deep);
+      box-shadow: var(--shadow-sm);
     }
     .btn-primary {
       background: var(--accent);
       border-color: var(--accent);
       color: #fff !important;
-      box-shadow: 0 6px 18px rgba(117, 100, 155, 0.32);
+      box-shadow: 0 4px 14px rgba(117, 100, 155, 0.28);
     }
     .btn-primary:hover {
       background: var(--accent-deep);
       border-color: var(--accent-deep);
       color: #fff !important;
-      box-shadow: 0 10px 24px rgba(117, 100, 155, 0.42);
     }
-    .btn-chip {
-      background: var(--chip);
-      border-color: transparent;
-      color: var(--accent-deep);
+    .btn-muted {
+      background: var(--band);
+      color: var(--muted);
+      border-style: dashed;
     }
-    .btn-chip:hover {
-      background: var(--soft-2);
-      border-color: var(--accent);
-    }
+    .btn svg { width: 16px; height: 16px; flex-shrink: 0; }
 
-    /* Animated Hero Ticker (inspired by Skeptic) */
-    .ticker {
-      margin: 30px auto 0;
-      max-width: 780px;
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 16px 18px;
-      text-align: left;
-      box-shadow: var(--shadow-sm);
-    }
-    .ticker-top {
+    /* Minimalist Animated Case Switcher (Hero) */
+    .hero-switcher {
+      margin: 32px auto 0;
+      max-width: 800px;
       display: flex;
+      flex-direction: column;
+      gap: 10px;
+      text-align: left;
+    }
+    .hs-bar {
+      display: grid;
+      grid-template-columns: 82px 1fr;
       align-items: center;
-      justify-content: space-between;
-      margin-bottom: 10px;
+      gap: 14px;
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 13px 20px;
+      font-family: var(--mono);
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+    .hs-bar.hs-prior {
+      border: 1px solid #ece7f4;
+      box-shadow: 0 1px 4px rgba(31, 26, 44, 0.025);
+    }
+    .hs-bar.hs-vider {
+      border: 1px solid #bdb0d9;
+      box-shadow: 0 4px 16px rgba(117, 100, 155, 0.08);
+    }
+    .hs-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      user-select: none;
+    }
+    .hs-prior .hs-label { color: #6e6780; }
+    .hs-vider .hs-label { color: var(--accent); }
+    .hs-strike {
+      position: relative;
+      display: inline;
+      color: #b83b32;
+      font-style: italic;
+    }
+    .hs-strike::after {
+      content: '';
+      position: absolute;
+      left: 0; right: 0;
+      top: 53%;
+      height: 1.5px;
+      background: #b83b32;
+      transform: scaleX(0);
+      transform-origin: left center;
+      animation: hsStrike 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.12s forwards;
+    }
+    .hs-vider-content {
+      color: var(--ink);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      animation: hsRise 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .hs-vision-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 5px;
+      background: #e3f5ec;
+      color: #1c784b;
       font-family: var(--mono);
       font-size: 11.5px;
-      color: var(--faint);
+      font-weight: 600;
+      line-height: 1.4;
     }
-    .ticker-dots {
+    .hs-dots {
       display: flex;
+      justify-content: center;
       align-items: center;
       gap: 6px;
+      margin-top: 4px;
     }
-    .ticker-dot {
-      width: 7px; height: 7px;
+    .hs-dot {
+      width: 6px; height: 6px;
       border-radius: 99px;
       border: 0;
       padding: 0;
-      background: var(--line-strong);
+      background: #d8d0e7;
       cursor: pointer;
       transition: all 0.25s ease;
     }
-    .ticker-dot.active {
-      width: 22px;
+    .hs-dot.active {
+      width: 20px;
       background: var(--accent);
     }
-    .ticker-row {
-      display: grid;
-      grid-template-columns: 96px 1fr auto;
-      align-items: center;
-      gap: 12px;
-      padding: 9px 12px;
-      border-radius: 10px;
-      font-family: var(--mono);
-      font-size: 13px;
-      line-height: 1.45;
-    }
-    .ticker-row + .ticker-row { margin-top: 8px; }
-    .ticker-row.bad {
-      background: var(--bad-soft);
-      color: var(--bad);
-    }
-    .ticker-row.good {
-      background: var(--soft-2);
-      color: var(--ink);
-      animation: riseIn 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
-    }
-    .ticker-label {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-    }
-    .ticker-row.good .ticker-label { color: var(--accent); }
-    .strike-wrap {
-      position: relative;
-      display: inline;
-      font-style: italic;
-    }
-    .strike-wrap::after {
-      content: '';
-      position: absolute;
-      left: 0; right: 0; top: 53%;
-      height: 1.5px;
-      background: var(--bad);
-      transform-origin: left center;
-      animation: strikeLine 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
-    }
-    @keyframes strikeLine {
+    @keyframes hsStrike {
       from { transform: scaleX(0); }
       to { transform: scaleX(1); }
     }
-    @keyframes riseIn {
-      from { opacity: 0; transform: translateY(8px); }
+    @keyframes hsRise {
+      from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 600;
-      padding: 3px 8px;
-      border-radius: 6px;
-      white-space: nowrap;
-    }
-    .pill-bad { background: rgba(185, 58, 50, 0.14); color: var(--bad); }
-    .pill-good { background: var(--good-soft); color: var(--good); }
-    .pill-accent { background: var(--chip); color: var(--accent-deep); }
-    .pill-amber { background: var(--amber-soft); color: var(--amber); }
-
-    @media (max-width: 680px) {
-      .hero { padding: 36px 18px 28px; }
-      .ticker-row { grid-template-columns: 1fr; gap: 4px; }
+    @media (max-width: 600px) {
+      .hs-bar { grid-template-columns: 1fr; gap: 4px; padding: 12px 15px; font-size: 12.5px; }
     }
 
-    .hero-tagline {
-      margin: 22px 0 0;
-      font-size: 14.5px;
-      font-weight: 500;
-      color: var(--muted);
-      letter-spacing: 0.01em;
-    }
-
-    /* KPI Strip */
-    .facts {
-      margin: 18px 0 56px;
+    /* Key Metrics Strip */
+    .kpi-strip {
+      margin: 22px auto 0;
+      max-width: 900px;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      border-radius: 16px;
+      border-radius: 12px;
       border: 1px solid var(--line);
-      background: var(--soft);
+      background: #fff;
+      box-shadow: var(--shadow-xs);
       overflow: hidden;
+      text-align: left;
     }
-    .fact {
-      padding: 22px 20px;
+    .kpi-item {
+      padding: 18px 18px;
       border-right: 1px solid var(--line);
-      transition: background 0.2s ease;
     }
-    .fact:last-child { border-right: 0; }
-    .fact:hover { background: var(--soft-2); }
-    .fact-num {
-      font-size: clamp(1.7rem, 3vw, 2.25rem);
-      font-weight: 800;
-      letter-spacing: -0.03em;
+    .kpi-item:last-child { border-right: 0; }
+    .kpi-num {
+      font-family: var(--serif);
+      font-size: 1.78rem;
+      font-weight: 600;
       color: var(--accent);
-      font-family: var(--sans);
       line-height: 1.1;
+      letter-spacing: -0.02em;
     }
-    .fact-label {
-      margin-top: 6px;
-      font-size: 13.5px;
+    .kpi-label {
+      margin-top: 5px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .kpi-sub {
+      margin-top: 2px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.42;
+    }
+    @media (max-width: 820px) {
+      .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+      .kpi-item:nth-child(2) { border-right: 0; }
+      .kpi-item:nth-child(1), .kpi-item:nth-child(2) { border-bottom: 1px solid var(--line); }
+    }
+    @media (max-width: 480px) {
+      .kpi-strip { grid-template-columns: 1fr; }
+      .kpi-item { border-right: 0; border-bottom: 1px solid var(--line); }
+      .kpi-item:last-child { border-bottom: 0; }
+    }
+
+    /* Editorial Sections & Bands */
+    .band {
+      background: var(--band);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 48px 0;
+    }
+    .band-grid {
+      display: grid;
+      grid-template-columns: 190px 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+    .band-grid h2 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: 1.55rem;
       font-weight: 600;
       color: var(--ink);
     }
-    .fact-sub {
-      margin-top: 2px;
-      font-size: 12.5px;
-      color: var(--muted);
-      line-height: 1.45;
+    .band-grid p {
+      margin: 0;
+      font-size: 15.5px;
+      line-height: 1.78;
+      color: var(--ink-soft);
     }
-    @media (max-width: 860px) {
-      .facts { grid-template-columns: repeat(2, 1fr); }
-      .fact:nth-child(2) { border-right: 0; }
-      .fact:nth-child(1), .fact:nth-child(2) { border-bottom: 1px solid var(--line); }
+    .abstract-wrap {
+      max-width: 900px;
+      margin: 0 auto;
     }
-    @media (max-width: 500px) {
-      .facts { grid-template-columns: 1fr; }
-      .fact { border-right: 0; border-bottom: 1px solid var(--line); }
-      .fact:last-child { border-bottom: 0; }
+    .abstract-head {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .abstract-head h2 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: 1.72rem;
+      font-weight: 600;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+    .abstract-head::after {
+      content: '';
+      display: block;
+      width: 44px;
+      height: 2.5px;
+      border-radius: 99px;
+      background: var(--accent);
+      margin: 10px auto 0;
+    }
+    .abstract-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 28px 34px;
+      box-shadow: var(--shadow-xs);
+    }
+    .abstract-card p {
+      margin: 0;
+      font-size: 15.6px;
+      line-height: 1.82;
+      color: var(--ink-soft);
+      text-align: justify;
+      text-justify: inter-word;
+      hyphens: auto;
+      -webkit-hyphens: auto;
+    }
+    @media (max-width: 640px) {
+      .abstract-card { padding: 20px 20px; }
+    }
+    @media (max-width: 760px) {
+      .band-grid { grid-template-columns: 1fr; gap: 12px; }
     }
 
-    /* Section Headings */
-    section.block {
-      padding: 56px 0;
+    section[id] {
+      scroll-margin-top: 58px;
+    }
+    section.section {
+      padding: 60px 0;
+    }
+    section.section + section.section {
+      border-top: 1px solid var(--line);
     }
     .sec-eyebrow {
       font-family: var(--mono);
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.09em;
       text-transform: uppercase;
       color: var(--accent);
       margin-bottom: 8px;
     }
     .sec-title {
       margin: 0;
-      font-size: clamp(1.8rem, 3.6vw, 2.6rem);
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1.15;
+      font-family: var(--serif);
+      font-size: clamp(1.75rem, 3.2vw, 2.35rem);
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: -0.015em;
+      color: var(--ink);
     }
     .sec-title em {
-      font-family: var(--serif);
       font-style: italic;
-      font-weight: 500;
       color: var(--accent);
     }
-    .sec-desc {
-      margin: 12px 0 28px;
-      max-width: 720px;
-      color: var(--muted);
+    .sec-lead {
+      margin: 12px 0 30px;
+      max-width: 740px;
       font-size: 15.5px;
+      color: var(--muted);
+      line-height: 1.68;
     }
 
-    /* Scroll Reveal */
-    .reveal {
-      opacity: 0;
-      transform: translateY(22px);
-      transition: opacity 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+    /* Motivation Two-Column Split (Fixes Oversized Single-Column Figure!) */
+    .motivation-split {
+      display: grid;
+      grid-template-columns: 1.18fr 0.82fr;
+      gap: 36px;
+      align-items: center;
     }
-    .reveal.in {
-      opacity: 1;
-      transform: translateY(0);
+    @media (max-width: 880px) {
+      .motivation-split { grid-template-columns: 1fr; }
+    }
+    .insight-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 20px;
+    }
+    .insight-card {
+      padding: 16px 18px;
+      border-radius: 12px;
+      background: var(--band);
+      border: 1px solid var(--line);
+      border-left: 3.5px solid var(--accent);
+    }
+    .insight-card h4 {
+      margin: 0 0 4px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .insight-card p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.58;
+      color: var(--muted);
     }
 
-    /* Toolbar / Tabs */
-    .toolbar {
+    /* Figure Cards */
+    .figure-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    .figure-card.single-col {
+      max-width: 430px;
+      margin: 0 auto;
+    }
+    .figure-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 8px;
+      cursor: zoom-in;
+      background: #fff;
+    }
+    .figure-caption {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    .figure-caption strong { color: var(--ink); }
+
+    /* Sub-headings */
+    .sub-heading {
+      margin: 0 0 8px;
+      font-family: var(--serif);
+      font-size: 1.42rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .sub-desc {
+      margin: 0 0 18px;
+      font-size: 14.5px;
+      color: var(--muted);
+      max-width: 760px;
+    }
+
+    /* Pill & Tab Controls */
+    .filter-bar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -586,13 +660,13 @@
       gap: 12px;
       margin-bottom: 16px;
     }
-    .tab-group {
+    .tab-strip {
       display: inline-flex;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 5px;
       padding: 4px;
-      border-radius: 12px;
-      background: var(--soft-2);
+      border-radius: 10px;
+      background: var(--vider-light);
       border: 1px solid var(--line);
     }
     .tab-btn {
@@ -600,691 +674,929 @@
       background: transparent;
       color: var(--muted);
       font-family: var(--sans);
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 600;
-      padding: 7px 14px;
-      border-radius: 8px;
+      padding: 6.5px 13px;
+      border-radius: 7px;
       cursor: pointer;
-      transition: all 0.18s ease;
+      transition: all 0.16s ease;
     }
     .tab-btn:hover { color: var(--ink); }
     .tab-btn.active {
-      background: var(--card);
-      color: var(--accent);
-      box-shadow: var(--shadow-sm);
-    }
-    .ctrl-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      border: 1px solid var(--line);
-      background: var(--card);
-      color: var(--ink);
-      font-family: var(--mono);
-      font-size: 12.5px;
-      font-weight: 600;
-      padding: 7px 13px;
-      border-radius: 9px;
-      cursor: pointer;
-      transition: all 0.18s ease;
-    }
-    .ctrl-btn:hover { border-color: var(--accent); color: var(--accent); }
-
-    .progress-track {
-      height: 3px;
-      background: var(--soft-2);
-      border-radius: 99px;
-      overflow: hidden;
-      margin-bottom: 18px;
-    }
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--accent), var(--accent-bright));
-      transition: width 0.12s linear;
+      background: #fff;
+      color: var(--accent-deep);
+      box-shadow: var(--shadow-xs);
     }
 
-    /* Side-by-side Example Cards */
-    .compare-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 18px;
-    }
-    @media (max-width: 820px) {
-      .compare-grid { grid-template-columns: 1fr; }
-    }
-    .case-prompt-bar {
+    .bench-pills {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 13px 18px;
-      border-radius: 12px;
-      background: var(--soft);
-      border: 1px solid var(--line);
+      gap: 6px;
       margin-bottom: 16px;
-      font-size: 14.5px;
     }
-    .case-prompt-bar strong { color: var(--accent); font-family: var(--mono); font-size: 12.5px; margin-right: 8px; }
-
-    .compare-card {
-      background: var(--card);
+    .bench-pill {
       border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 20px 22px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-    }
-    .compare-card:hover { transform: translateY(-2px); }
-    .compare-card.vider {
-      border-color: rgba(117, 100, 155, 0.42);
-      box-shadow: var(--shadow-glow);
-    }
-    .card-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .method-title {
-      font-size: 16px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .trace-box {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 11px;
-      padding: 14px 16px;
-      font-size: 14px;
-      line-height: 1.65;
-      min-height: 112px;
-      color: var(--ink);
-    }
-    .hl-bad {
-      background: var(--bad-soft);
-      color: var(--bad);
-      padding: 1px 5px;
-      border-radius: 4px;
-      font-weight: 500;
-    }
-    .hl-good {
-      background: var(--good-soft);
-      color: var(--good);
-      padding: 1px 5px;
-      border-radius: 4px;
-      font-weight: 500;
-    }
-    .caret::after {
-      content: '▍';
-      margin-left: 2px;
-      color: var(--accent);
-      animation: blink 0.9s steps(1) infinite;
-    }
-    @keyframes blink { 50% { opacity: 0; } }
-
-    .metric-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      padding-top: 6px;
-      border-top: 1px dashed var(--line);
-      font-family: var(--mono);
-      font-size: 12.5px;
-    }
-    .metric-box {
-      background: var(--soft);
-      padding: 9px 11px;
-      border-radius: 9px;
-    }
-    .metric-box span { display: block; font-size: 11px; color: var(--faint); margin-bottom: 2px; }
-    .metric-box strong { font-size: 14px; }
-    .outcome-line {
-      font-size: 13.5px;
+      background: #fff;
       color: var(--muted);
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 5.5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
     }
-    .outcome-line b { color: var(--accent); }
+    .bench-pill:hover { border-color: var(--accent); color: var(--accent-deep); }
+    .bench-pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
 
-    /* Figure Panel & Lightbox */
-    .figure-panel {
-      background: var(--card);
+    /* Real Benchmark Case Explorer */
+    .case-stage {
+      background: #fff;
       border: 1px solid var(--line);
       border-radius: var(--radius);
-      padding: 18px;
+      padding: 22px;
       box-shadow: var(--shadow-sm);
     }
-    .figure-panel img {
-      width: 100%;
-      height: auto;
-      display: block;
-      border-radius: 10px;
-      cursor: zoom-in;
-      background: #fff;
-      transition: transform 0.25s ease;
+    .case-layout {
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      gap: 22px;
+      align-items: stretch;
     }
-    .figure-panel img:hover { transform: scale(1.008); }
-    .figure-caption {
-      margin-top: 12px;
+    @media (max-width: 880px) {
+      .case-layout { grid-template-columns: 1fr; }
+    }
+    .case-stimulus {
+      background: var(--band);
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .stimulus-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .bench-tag {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent-deep);
+    }
+    .issue-badge {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2.5px 8px;
+      border-radius: 6px;
+      background: var(--vider-light);
+      color: var(--accent-deep);
+      border: 1px solid var(--line-strong);
+    }
+    .stimulus-img-wrap {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px;
+      display: grid;
+      place-items: center;
+      min-height: 185px;
+    }
+    .stimulus-img-wrap img {
+      max-width: 100%;
+      max-height: 190px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 4px;
+      cursor: zoom-in;
+    }
+    .stimulus-q {
       font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+    .stimulus-q strong {
+      display: block;
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--faint);
+      margin-bottom: 3px;
+    }
+    .stimulus-opts {
+      font-family: var(--mono);
+      font-size: 12px;
       color: var(--muted);
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      padding: 8px 10px;
       line-height: 1.55;
     }
 
-    /* Interactive Method Labs */
-    .sub-head {
+    .case-responses {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 680px) {
+      .case-responses { grid-template-columns: 1fr; }
+    }
+    .resp-card {
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      background: #fff;
+    }
+    .resp-card.vider {
+      background: var(--vider-tint);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(117, 100, 155, 0.14);
+    }
+    .resp-head {
       display: flex;
       align-items: center;
-      gap: 12px;
-      margin: 42px 0 16px;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
     }
-    .step-num {
-      width: 30px; height: 30px;
-      border-radius: 9px;
-      background: var(--accent);
-      color: #fff;
+    .resp-method {
+      font-weight: 700;
+      font-size: 14.5px;
+      color: var(--ink);
+    }
+    .resp-card.vider .resp-method { color: var(--accent-deep); }
+    .resp-quote {
+      font-size: 13.8px;
+      line-height: 1.66;
+      color: var(--ink-soft);
+      flex: 1;
+    }
+    .hl-bad {
+      background: var(--bad-bg);
+      color: var(--bad);
+      border-bottom: 1px solid var(--bad-line);
+      padding: 1px 4px;
+      border-radius: 3px;
+      font-weight: 500;
+    }
+    .hl-good {
+      background: var(--good-bg);
+      color: var(--good);
+      border-bottom: 1px solid var(--good-line);
+      padding: 1px 4px;
+      border-radius: 3px;
+      font-weight: 500;
+    }
+    .resp-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--line);
+      font-size: 12.5px;
+    }
+    .ans-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
       font-family: var(--mono);
-      font-size: 14px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3.5px 9px;
+      border-radius: 6px;
+    }
+    .ans-wrong { background: var(--bad-bg); color: var(--bad); border: 1px solid var(--bad-line); }
+    .ans-warn  { background: var(--warn-bg); color: var(--warn); border: 1px solid var(--warn-line); }
+    .ans-right { background: var(--good-bg); color: var(--good); border: 1px solid var(--good-line); }
+    .case-note {
+      margin-top: 14px;
+      padding: 11px 15px;
+      border-radius: 9px;
+      background: var(--band);
+      border: 1px solid var(--line);
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .case-note strong { color: var(--accent-deep); }
+
+    /* Method 3-Step Formulation Cards */
+    .method-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 26px;
+    }
+    @media (max-width: 920px) {
+      .method-steps { grid-template-columns: 1fr; }
+    }
+    .m-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 20px 20px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: var(--shadow-xs);
+    }
+    .m-step-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .m-num {
+      width: 26px; height: 26px;
+      border-radius: 7px;
+      background: var(--vider-light);
+      border: 1px solid var(--line-strong);
+      color: var(--accent-deep);
+      font-family: var(--mono);
+      font-size: 12.5px;
       font-weight: 700;
       display: grid;
       place-items: center;
       flex-shrink: 0;
     }
-    .sub-head h3 {
+    .m-card h3 {
       margin: 0;
-      font-size: 1.28rem;
+      font-size: 15px;
       font-weight: 700;
-      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .m-card p {
+      margin: 0;
+      font-size: 13.8px;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+    .formula-box {
+      margin-top: auto;
+      padding: 11px 12px;
+      border-radius: 8px;
+      background: var(--band);
+      border: 1px solid var(--line);
+      font-size: 13.5px;
+      text-align: center;
+      overflow-x: auto;
     }
 
-    .lab-card {
-      background: var(--card);
+    /* Meaningful 3-Scenario Rollout Group Mechanism Explorer */
+    .mech-panel {
+      margin-top: 34px;
+      background: #fff;
       border: 1px solid var(--line);
       border-radius: var(--radius);
       padding: 24px;
-      display: grid;
-      grid-template-columns: 1fr 1.15fr;
-      gap: 28px;
       box-shadow: var(--shadow-sm);
     }
-    @media (max-width: 860px) {
-      .lab-card { grid-template-columns: 1fr; }
-    }
-
-    /* Attention Patch Grid Simulator */
-    .patch-stage {
+    .mech-header {
       display: flex;
-      flex-direction: column;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
       gap: 14px;
+      margin-bottom: 18px;
     }
-    .patch-grid {
-      position: relative;
+    .mech-grid {
       display: grid;
-      grid-template-columns: repeat(8, 1fr);
-      gap: 4px;
-      padding: 12px;
-      border-radius: 14px;
-      background: var(--soft);
+      grid-template-columns: 1fr 1.15fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+    @media (max-width: 860px) {
+      .mech-grid { grid-template-columns: 1fr; }
+    }
+    .mech-context {
+      background: var(--band);
       border: 1px solid var(--line);
-      aspect-ratio: 4 / 3;
-    }
-    .patch-cell {
-      border-radius: 6px;
-      position: relative;
-      transition: all 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
-      display: grid;
-      place-items: center;
-      font-family: var(--mono);
-      font-size: 10px;
-      font-weight: 600;
-      color: rgba(255, 255, 255, 0.85);
-      user-select: none;
-    }
-    .patch-cell.occluded {
-      background: #14121a !important;
-      color: rgba(255, 255, 255, 0.35);
-      transform: scale(0.92);
-      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
-    }
-    .patch-cell.occluded::after {
-      content: '×';
-      font-size: 11px;
-    }
-    .slider-block {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 14px 16px;
-    }
-    .slider-head {
+      border-radius: 11px;
+      padding: 18px 20px;
       display: flex;
-      justify-content: space-between;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .mech-context h4 {
+      margin: 0;
+      font-size: 15.5px;
+      color: var(--ink);
+    }
+    .mech-context p {
+      margin: 0;
+      font-size: 13.8px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .rollout-chips {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .r-chip {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 10px 12px;
+      display: flex;
       align-items: center;
-      font-size: 13.5px;
-      font-weight: 600;
-      margin-bottom: 8px;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
     }
-    .slider-val {
+    .r-chip-left strong { display: block; color: var(--ink); font-size: 13px; }
+    .r-chip-left span { color: var(--muted); font-size: 12px; }
+    .r-chip-meta {
       font-family: var(--mono);
-      color: var(--accent);
-      background: var(--chip);
-      padding: 2px 8px;
+      font-size: 11.5px;
+      text-align: right;
+      white-space: nowrap;
+      color: var(--accent-deep);
+      background: var(--vider-light);
+      padding: 4px 8px;
       border-radius: 6px;
-    }
-    input[type="range"] {
-      width: 100%;
-      accent-color: var(--accent);
-      cursor: pointer;
     }
 
-    /* Token likelihood bars */
-    .token-list {
+    .mech-compare {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
     }
-    .token-row {
-      background: var(--panel);
+    .mech-box {
       border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 10px 13px;
-      transition: border-color 0.2s ease;
+      border-radius: 11px;
+      padding: 15px 18px;
+      background: #fff;
     }
-    .token-row-top {
+    .mech-box.vider {
+      border-color: var(--accent);
+      background: var(--vider-tint);
+    }
+    .mech-box-top {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      font-family: var(--mono);
-      font-size: 12.5px;
-      margin-bottom: 6px;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-size: 13.5px;
     }
-    .token-word {
-      font-weight: 700;
-      color: var(--ink);
-      background: var(--soft-2);
-      padding: 2px 7px;
-      border-radius: 5px;
-    }
-    .dual-bar {
+    .bar-pair {
       display: flex;
       flex-direction: column;
-      gap: 4px;
-    }
-    .bar-line {
-      display: grid;
-      grid-template-columns: 58px 1fr 44px;
-      align-items: center;
       gap: 8px;
-      font-family: var(--mono);
-      font-size: 11px;
-      color: var(--muted);
+    }
+    .bar-row {
+      display: grid;
+      grid-template-columns: 132px 1fr 122px;
+      align-items: center;
+      gap: 10px;
+      font-size: 12.5px;
+    }
+    @media (max-width: 560px) {
+      .bar-row { grid-template-columns: 105px 1fr 98px; font-size: 11.5px; }
     }
     .bar-track {
-      height: 7px;
+      height: 10px;
+      background: #eae5f2;
       border-radius: 99px;
-      background: var(--soft-2);
       overflow: hidden;
     }
     .bar-fill {
       height: 100%;
       border-radius: 99px;
-      transition: width 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+      transition: width 0.35s ease;
     }
-    .bar-orig { background: var(--accent); }
-    .bar-occ-good { background: var(--bad); }
-    .bar-occ-prior { background: #9b93ad; }
-
-    .score-summary {
-      margin-top: 12px;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-    }
-    .score-chip {
-      background: var(--soft);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 10px 12px;
+    .bar-val {
       font-family: var(--mono);
-    }
-    .score-chip small { display: block; font-size: 11px; color: var(--faint); }
-    .score-chip strong { font-size: 17px; color: var(--accent); }
-
-    /* Reward Gate Simulator */
-    .decision-card {
-      border-radius: 14px;
-      border: 1px solid var(--line);
-      padding: 18px 20px;
-      background: var(--panel);
-      transition: all 0.25s ease;
-    }
-    .decision-card + .decision-card { margin-top: 14px; }
-    .decision-card.highlight {
-      border-color: var(--accent);
-      box-shadow: var(--shadow-glow);
-      background: var(--card);
-    }
-    .reward-bar-wrap {
-      margin-top: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .r-bar-row {
-      display: grid;
-      grid-template-columns: 110px 1fr 56px;
-      align-items: center;
-      gap: 10px;
-      font-family: var(--mono);
-      font-size: 12px;
-    }
-    .r-track {
-      height: 10px;
-      border-radius: 99px;
-      background: var(--soft-2);
-      overflow: hidden;
-    }
-    .r-fill {
-      height: 100%;
-      border-radius: 99px;
-      transition: width 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
-    }
-    .eq-box {
-      margin-top: 14px;
-      padding: 11px 14px;
-      border-radius: 10px;
-      background: var(--soft-2);
-      font-family: var(--mono);
-      font-size: 13px;
-      color: var(--accent-deep);
-      text-align: center;
-    }
-
-    /* Full-width tinted Band (Abstract & Citation) */
-    .band {
-      background: var(--soft);
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-      padding: 52px 0;
-    }
-    .band-grid {
-      display: grid;
-      grid-template-columns: 220px 1fr;
-      gap: 32px;
-      align-items: start;
-    }
-    .band-grid h2 {
-      margin: 0;
-      font-size: 1.45rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-    .band-grid p {
-      margin: 0;
-      color: var(--ink);
-      font-size: 15.5px;
-      line-height: 1.78;
-    }
-    @media (max-width: 760px) {
-      .band-grid { grid-template-columns: 1fr; gap: 14px; }
-    }
-
-    /* Interactive Results Charts */
-    .chart-panel {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 24px;
-      box-shadow: var(--shadow-sm);
-    }
-    .sub-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-bottom: 20px;
-    }
-    .sub-pill {
-      border: 1px solid var(--line);
-      background: var(--soft);
-      color: var(--muted);
-      font-family: var(--mono);
-      font-size: 12px;
-      font-weight: 600;
-      padding: 6px 12px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: all 0.18s ease;
-    }
-    .sub-pill:hover { border-color: var(--accent); color: var(--accent); }
-    .sub-pill.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-    }
-
-    .legend-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-      margin-bottom: 16px;
-      font-size: 12.5px;
-      color: var(--muted);
-      font-family: var(--mono);
-    }
-    .legend-item { display: inline-flex; align-items: center; gap: 6px; }
-    .leg-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
-
-    .dumbbell-list {
-      display: flex;
-      flex-direction: column;
-      gap: 11px;
-    }
-    .db-row {
-      display: grid;
-      grid-template-columns: 130px 1fr 122px;
-      align-items: center;
-      gap: 14px;
-      padding: 8px 10px;
-      border-radius: 10px;
-      transition: background 0.16s ease;
-      position: relative;
-    }
-    .db-row:hover { background: var(--soft); }
-    .db-row.is-avg {
-      background: var(--soft-2);
-      border: 1px solid var(--line);
-      font-weight: 700;
-      margin-top: 4px;
-    }
-    .db-label {
-      font-size: 13.5px;
-      font-weight: 600;
-      color: var(--ink);
-    }
-    .db-track {
-      position: relative;
-      height: 24px;
-      display: flex;
-      align-items: center;
-    }
-    .db-axis {
-      position: absolute;
-      left: 0; right: 0;
-      height: 2px;
-      background: var(--line);
-      border-radius: 99px;
-    }
-    .db-span {
-      position: absolute;
-      height: 6px;
-      border-radius: 99px;
-      background: linear-gradient(90deg, rgba(185, 58, 50, 0.35), var(--accent));
-      transition: left 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), width 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
-    }
-    .db-dot {
-      position: absolute;
-      width: 12px; height: 12px;
-      border-radius: 50%;
-      transform: translateX(-50%);
-      transition: left 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.18s ease;
-      z-index: 2;
-    }
-    .db-dot.pre { width: 9px; height: 9px; background: var(--faint); z-index: 1; }
-    .db-dot.ttrv { background: var(--card); border: 2.5px solid var(--bad); }
-    .db-dot.vider {
-      width: 14px; height: 14px;
-      background: var(--accent);
-      box-shadow: 0 0 0 4px rgba(117, 100, 155, 0.2);
-      z-index: 3;
-    }
-    .db-row:hover .db-dot.vider { transform: translateX(-50%) scale(1.22); }
-    .db-val {
-      font-family: var(--mono);
-      font-size: 12.5px;
+      font-size: 11.5px;
       text-align: right;
       white-space: nowrap;
     }
-    .delta-pos { color: var(--good); font-weight: 700; }
-    .delta-neg { color: var(--bad); font-weight: 700; }
 
-    @media (max-width: 680px) {
-      .db-row { grid-template-columns: 96px 1fr 92px; gap: 8px; }
-      .db-label { font-size: 12.5px; }
-      .db-val { font-size: 11.5px; }
-    }
-
-    /* Ablation horizontal bars */
-    .ablation-grid {
+    /* ================= Interactive Visual Results Suite ================= */
+    .res-head-split {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 22px;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: end;
+      margin-bottom: 26px;
     }
-    @media (max-width: 780px) {
-      .ablation-grid { grid-template-columns: 1fr; }
+    @media (max-width: 820px) {
+      .res-head-split { grid-template-columns: 1fr; gap: 10px; }
     }
-    .ab-card {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 18px 20px;
+    .res-big-title {
+      margin: 0;
+      font-family: var(--sans);
+      font-size: clamp(1.9rem, 3.5vw, 2.65rem);
+      font-weight: 800;
+      line-height: 1.14;
+      letter-spacing: -0.03em;
+      color: var(--ink);
     }
-    .ab-card h4 { margin: 0 0 14px; font-size: 15px; color: var(--ink); }
-    .ab-row {
-      margin-bottom: 11px;
+    .res-big-title em {
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 500;
+      color: var(--accent);
     }
-    .ab-row-head {
-      display: flex;
-      justify-content: space-between;
-      font-size: 13px;
-      margin-bottom: 4px;
+    .res-head-note {
+      margin: 0;
+      font-size: 14.5px;
+      line-height: 1.62;
+      color: var(--muted);
     }
-    .ab-row-head span:last-child { font-family: var(--mono); font-weight: 600; }
-    .ab-bar-track {
-      height: 10px;
-      border-radius: 99px;
-      background: var(--soft-2);
+
+    .res-shell {
+      background: #fff;
+      border: 1px solid #e9e3f2;
+      border-radius: 16px;
+      box-shadow: 0 4px 22px rgba(48, 38, 74, 0.045);
       overflow: hidden;
     }
-    .ab-bar-fill {
-      height: 100%;
-      border-radius: 99px;
-      background: #9f96b4;
-      transition: width 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
-    }
-    .ab-row.best .ab-bar-fill {
-      background: linear-gradient(90deg, var(--accent), var(--accent-bright));
-    }
-    .ab-row.best .ab-row-head { font-weight: 700; color: var(--accent); }
-
-    /* Takeaway Callout */
-    .callout {
-      margin-top: 20px;
+    .res-shell-top {
+      padding: 16px 24px;
+      border-bottom: 1px solid #f1edf7;
       display: flex;
-      align-items: flex-start;
-      gap: 16px;
-      padding: 18px 22px;
-      border-radius: 14px;
-      background: var(--soft-2);
-      border: 1px solid var(--line);
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
     }
-    .callout-icon {
-      width: 34px; height: 34px;
+    .seg-tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 2px;
+      padding: 3px;
       border-radius: 10px;
+      border: 1px solid #e8e2f1;
+      background: #fff;
+    }
+    .seg-btn {
+      border: 0;
+      background: transparent;
+      color: var(--ink-soft);
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6.5px 14px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .seg-btn:hover { color: var(--accent-deep); background: var(--band); }
+    .seg-btn.active {
       background: var(--accent);
       color: #fff;
-      font-family: var(--mono);
-      font-weight: 700;
-      font-size: 16px;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(117, 100, 155, 0.28);
     }
-    .callout h4 { margin: 0 0 4px; font-size: 15px; }
-    .callout p { margin: 0; font-size: 14px; color: var(--muted); }
 
-    /* Analysis 4-figure grid */
-    .analysis-grid {
+    .res-pane { padding: 22px 26px 24px; }
+    @media (max-width: 640px) { .res-pane { padding: 18px 16px 20px; } }
+
+    .chart-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .model-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+    .m-chip {
+      border: 1px solid #e7e1f0;
+      background: #faf8fc;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .m-chip:hover { border-color: var(--accent); color: var(--accent-deep); }
+    .m-chip.active {
+      background: var(--vider-light);
+      border-color: var(--accent);
+      color: var(--accent-deep);
+    }
+
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .leg-entry { display: inline-flex; align-items: center; gap: 6px; }
+    .leg-ring {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      border: 2px solid #c24136;
+      background: #fff;
+      display: inline-block;
+    }
+    .leg-dot-purple {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
+    }
+    .leg-tick {
+      width: 2px; height: 12px;
+      background: #7c758e;
+      display: inline-block;
+      border-radius: 1px;
+    }
+    .leg-sep { color: #d8d1e6; }
+
+    /* Precision Dumbbell Chart */
+    .db-chart { display: flex; flex-direction: column; }
+    .db-row {
+      display: grid;
+      grid-template-columns: 162px 1fr 124px 62px;
+      align-items: center;
+      gap: 14px;
+      padding: 8.5px 4px;
+      border-radius: 8px;
+      transition: background 0.15s ease;
+    }
+    .db-row:hover { background: #faf8fd; }
+    .db-row.summary-row {
+      margin-top: 8px;
+      padding-top: 14px;
+      border-top: 1px solid #eae4f3;
+    }
+    .db-name { font-size: 13.5px; color: var(--ink); line-height: 1.25; }
+    .db-name strong { font-weight: 600; }
+    .db-row.summary-row .db-name strong { font-weight: 700; }
+    .db-name small { color: var(--faint); font-size: 11.5px; font-weight: 400; margin-left: 4px; }
+    .db-plot { position: relative; height: 24px; display: flex; align-items: center; }
+    .db-gridline {
+      position: absolute;
+      top: -5px; bottom: -5px;
+      width: 1px;
+      background: #efeaf6;
+      pointer-events: none;
+    }
+    .db-span-line {
+      position: absolute;
+      height: 3.5px;
+      border-radius: 99px;
+      background: #cfc3e6;
+      transition: left 0.4s cubic-bezier(0.22, 1, 0.36, 1), width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 2;
+    }
+    .db-tick-mark {
+      position: absolute;
+      width: 2px; height: 14px;
+      background: #7c758e;
+      border-radius: 1px;
+      transform: translateX(-50%);
+      transition: left 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 1;
+    }
+    .db-node-base {
+      position: absolute;
+      width: 10.5px; height: 10.5px;
+      border-radius: 50%;
+      background: #fff;
+      border: 2px solid #c24136;
+      transform: translateX(-50%);
+      transition: left 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 3;
+    }
+    .db-node-vider {
+      position: absolute;
+      width: 11.5px; height: 11.5px;
+      border-radius: 50%;
+      background: var(--accent);
+      transform: translateX(-50%);
+      transition: left 0.4s cubic-bezier(0.22, 1, 0.36, 1), transform 0.16s ease;
+      z-index: 4;
+    }
+    .db-row:hover .db-node-vider { transform: translateX(-50%) scale(1.22); }
+    .db-pair-val {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      color: var(--muted);
+      text-align: right;
+      white-space: nowrap;
+    }
+    .db-pair-val strong { color: var(--ink); font-weight: 700; }
+    .db-delta-val {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      font-weight: 600;
+      text-align: right;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+    .db-delta-val.neg { color: #b85d57; }
+    .db-axis-row {
+      display: grid;
+      grid-template-columns: 162px 1fr 124px 62px;
+      gap: 14px;
+      margin-top: 6px;
+      padding: 0 4px;
+    }
+    .db-axis-ticks {
+      position: relative;
+      height: 18px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--faint);
+    }
+    .db-axis-ticks span { position: absolute; transform: translateX(-50%); }
+    @media (max-width: 720px) {
+      .db-row, .db-axis-row { grid-template-columns: 112px 1fr 98px 48px; gap: 8px; }
+      .db-name small { display: none; }
+      .db-pair-val, .db-delta-val { font-size: 11px; }
+    }
+
+    /* Components Interactive Progress Bars + Switches */
+    .comp-top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .switch-group { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+    .sw-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12.5px;
+      color: var(--muted);
+      cursor: pointer;
+      user-select: none;
+    }
+    .sw-pill {
+      width: 32px; height: 18px;
+      border-radius: 99px;
+      background: #ded8ea;
+      position: relative;
+      transition: background 0.2s ease;
+    }
+    .sw-pill::after {
+      content: '';
+      position: absolute;
+      top: 2px; left: 2px;
+      width: 14px; height: 14px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.18);
+      transition: transform 0.2s ease;
+    }
+    .sw-label.on .sw-pill { background: var(--accent); }
+    .sw-label.on .sw-pill::after { transform: translateX(14px); }
+    .sw-label.on { color: var(--ink); font-weight: 500; }
+
+    .comp-bars { display: flex; flex-direction: column; gap: 13px; }
+    .comp-divider { height: 1px; background: #eee9f6; margin: 6px 0; }
+    .comp-row {
+      display: grid;
+      grid-template-columns: 158px 1fr 64px;
+      align-items: center;
+      gap: 16px;
+    }
+    .comp-row-label strong { display: block; font-size: 13.5px; font-weight: 600; color: var(--ink); }
+    .comp-row-label small { display: block; font-size: 11.5px; color: var(--faint); }
+    .comp-track { position: relative; height: 22px; border-radius: 5px; background: #f2eef8; }
+    .comp-fill {
+      height: 100%;
+      border-radius: 5px;
+      background: var(--accent);
+      transition: width 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .comp-ref-tick {
+      position: absolute;
+      top: -4px; bottom: -4px;
+      width: 2px;
+      background: #1f1a2c;
+      border-radius: 1px;
+      z-index: 3;
+    }
+    .comp-val {
+      font-family: var(--mono);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      text-align: right;
+    }
+    @media (max-width: 600px) {
+      .comp-row { grid-template-columns: 110px 1fr 52px; gap: 10px; }
+    }
+
+    /* Interventions Segmented Bars */
+    .intv-stack-list { display: flex; flex-direction: column; gap: 12px; margin-top: 8px; }
+    .intv-row {
+      display: grid;
+      grid-template-columns: 176px 1fr;
+      align-items: center;
+      gap: 16px;
+    }
+    .intv-name strong { display: block; font-size: 13.5px; font-weight: 600; color: var(--ink); }
+    .intv-name small { font-size: 11.5px; color: var(--faint); }
+    .intv-segs { display: flex; align-items: center; gap: 4px; height: 28px; }
+    .intv-seg {
+      height: 100%;
+      border-radius: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      transition: width 0.4s ease;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .intv-total { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-left: 8px; white-space: nowrap; }
+    @media (max-width: 640px) { .intv-row { grid-template-columns: 1fr; gap: 5px; } }
+
+    .chart-foot { margin-top: 16px; font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+
+    details.raw-drawer { margin-top: 14px; border-top: 1px dashed var(--line); padding-top: 12px; }
+    details.raw-drawer summary {
+      cursor: pointer;
+      font-size: 12.8px;
+      font-weight: 600;
+      color: var(--accent);
+      user-select: none;
+      list-style: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    details.raw-drawer summary::-webkit-details-marker { display: none; }
+    details.raw-drawer summary::before { content: '▸'; transition: transform 0.18s ease; }
+    details.raw-drawer[open] summary::before { transform: rotate(90deg); }
+
+    .table-scroll { width: 100%; overflow-x: auto; margin-top: 12px; border-radius: 8px; }
+    table.academic-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.8px;
+      font-variant-numeric: tabular-nums;
+      min-width: 720px;
+    }
+    table.academic-table thead th {
+      border-top: 1.8px solid var(--ink);
+      border-bottom: 1.2px solid var(--ink);
+      padding: 8px 7px;
+      text-align: center;
+      font-weight: 700;
+      color: var(--ink);
+      background: #fff;
+      white-space: nowrap;
+    }
+    table.academic-table thead th:first-child { text-align: left; padding-left: 10px; }
+    table.academic-table tbody td {
+      padding: 6.5px 7px;
+      text-align: center;
+      color: var(--ink-soft);
+      border-bottom: 1px solid #f1edf7;
+      white-space: nowrap;
+    }
+    table.academic-table tbody td:first-child { text-align: left; padding-left: 10px; color: var(--ink); }
+    table.academic-table tbody tr.group-start td { border-top: 1px solid #cbc1de; }
+    table.academic-table tbody tr:first-child.group-start td { border-top: 0; }
+    table.academic-table tbody tr.row-pretrained td:first-child { font-weight: 700; }
+    table.academic-table tbody tr.row-vider td { background: var(--vider-light); color: var(--ink); }
+    table.academic-table tbody tr.row-vider td:first-child { font-weight: 700; color: var(--accent-deep); }
+    table.academic-table tbody tr:last-child td { border-bottom: 1.8px solid var(--ink); }
+    table.academic-table td.col-avg, table.academic-table th.col-avg { background: rgba(117, 100, 155, 0.06); font-weight: 600; }
+    table.academic-table tr.row-vider td.col-avg { background: #e5def1; color: var(--accent-deep); }
+    .best-val { font-weight: 700; color: var(--ink); }
+    tr.row-vider .best-val { color: var(--accent-deep); }
+
+    .res-callout {
+      margin-top: 20px;
+      padding: 20px 24px;
+      border-radius: 14px;
+      background: #f3eff9;
+      border: 1px solid #e6def2;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 16px;
+      align-items: center;
+    }
+    .res-callout-glyph { font-family: var(--serif); font-size: 28px; font-weight: 600; color: var(--accent); line-height: 1; }
+    .res-callout h4 { margin: 0 0 4px; font-size: 15px; font-weight: 700; color: var(--ink); }
+    .res-callout p { margin: 0; font-size: 13.8px; color: var(--muted); line-height: 1.58; }
+
+    .two-col-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 18px;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 840px) { .two-col-grid { grid-template-columns: 1fr; } }
+
+    /* Discussion & Supplementary Plates */
+    .failure-split {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      align-items: center;
+    }
+    @media (max-width: 880px) {
+      .failure-split { grid-template-columns: 1fr; }
+    }
+    .plate-preview-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 22px;
     }
     @media (max-width: 760px) {
-      .analysis-grid { grid-template-columns: 1fr; }
+      .plate-preview-grid { grid-template-columns: 1fr; }
     }
+    .plate-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: var(--shadow-xs);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .plate-card img {
+      max-height: 460px;
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
+      border-radius: 6px;
+      cursor: zoom-in;
+    }
+    .plate-card .figure-caption { width: 100%; }
 
-    /* Citation */
+    /* BibTeX Card */
     .bibtex-card {
       position: relative;
       min-width: 0;
-      max-width: 100%;
-      background: var(--card);
+      background: #fff;
       border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 20px 22px;
-      box-shadow: var(--shadow-sm);
+      border-radius: 12px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow-xs);
     }
     .bibtex-card pre {
       margin: 0;
       font-family: var(--mono);
-      font-size: 13px;
-      line-height: 1.6;
-      color: var(--ink);
+      font-size: 12.8px;
+      line-height: 1.62;
+      color: var(--ink-soft);
       overflow-x: auto;
-      padding-right: 110px;
+      padding-right: 108px;
     }
     .copy-btn {
       position: absolute;
       top: 14px; right: 14px;
-      border: 1px solid var(--line);
-      background: var(--soft);
+      border: 1px solid var(--line-strong);
+      background: var(--band);
       color: var(--ink);
       font-family: var(--mono);
       font-size: 12px;
       font-weight: 600;
-      padding: 6px 12px;
-      border-radius: 8px;
+      padding: 5.5px 11px;
+      border-radius: 7px;
       cursor: pointer;
-      transition: all 0.18s ease;
+      transition: all 0.16s ease;
     }
-    .copy-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .copy-btn:hover { border-color: var(--accent); color: var(--accent-deep); }
     .copy-btn.copied {
-      background: var(--good-soft);
-      border-color: var(--good);
+      background: var(--good-bg);
+      border-color: var(--good-line);
       color: var(--good);
     }
 
     /* Footer */
     footer {
-      padding: 28px 0 40px;
-      font-size: 13.5px;
+      padding: 28px 0 42px;
+      font-size: 13px;
       color: var(--muted);
+      border-top: 1px solid var(--line);
     }
     .footer-inner {
       display: flex;
@@ -1294,12 +1606,12 @@
       gap: 12px;
     }
 
-    /* Lightbox Modal */
+    /* Lightbox */
     .lightbox {
       position: fixed;
       inset: 0;
-      background: rgba(16, 13, 24, 0.84);
-      backdrop-filter: blur(8px);
+      background: rgba(22, 18, 32, 0.82);
+      backdrop-filter: blur(6px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -1307,15 +1619,36 @@
       z-index: 300;
       cursor: zoom-out;
     }
-    .lightbox.open { display: flex; animation: fadeIn 0.2s ease; }
+    .lightbox.open { display: flex; }
     .lightbox img {
       max-width: 94vw;
-      max-height: 88vh;
-      border-radius: 12px;
+      max-height: 90vh;
+      border-radius: 10px;
       background: #fff;
-      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.5);
+      padding: 8px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
     }
-    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--ink);
+      color: #fff;
+      font-size: 13.5px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 250;
+      box-shadow: var(--shadow-md);
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
 
     .hidden { display: none !important; }
   </style>
@@ -1323,41 +1656,43 @@
 <body id="top">
   <div class="scroll-progress" id="scrollProgress"></div>
 
-  <!-- Sticky Navigation -->
+  <!-- Sticky Editorial Navigation -->
   <header class="site-header">
     <div class="container nav-inner">
       <a class="brand" href="#top">
-        <span class="brand-icon">V</span>
+        <span class="brand-mark">V</span>
         <span>ViDeR</span>
       </a>
       <nav class="nav-links" aria-label="Main navigation">
-        <a href="#examples">Examples</a>
+        <a href="#abstract">Abstract</a>
+        <a href="#motivation">Motivation</a>
         <a href="#method">Method</a>
         <a href="#results">Results</a>
         <a href="#qualitative">Qualitative</a>
-        <a href="#citation">Citation</a>
+        <a href="#citation">BibTeX</a>
       </nav>
       <div class="nav-right">
-        <button class="theme-btn" id="themeToggle" title="Toggle light / dark mode" aria-label="Toggle theme">🌙</button>
-        <a class="nav-gh" href="https://github.com/Zhangzhen258/ViDeR" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="nav-btn" href="https://arxiv.org/abs/2611.40308" target="_blank" rel="noopener">Paper ↗</a>
+        <a class="nav-btn" href="https://github.com/Zhangzhen258/ViDeR" target="_blank" rel="noopener">Code (GitHub) ↗</a>
       </div>
     </div>
   </header>
 
-  <!-- Hero Section -->
   <main>
-    <div class="container hero-wrap">
-      <div class="hero">
-        <div class="hero-badge"><span class="dot"></span> Label-Free Test-Time Reinforcement Learning for VLMs</div>
-        <h1>ViDeR</h1>
-        <p class="hero-subtitle">Same Answer, Different Evidence: Visual Dependence Rewards for Test-Time Reinforcement Learning</p>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <h1 class="hero-title">
+          <span class="vider-tag">ViDeR:</span> Same Answer, <em>Different</em> Evidence:<br />
+          Visual Dependence Rewards for Test-Time Reinforcement Learning
+        </h1>
 
         <div class="authors">
           <div class="author-row">
             <span class="author-name"><a href="https://github.com/Zhangzhen258" target="_blank" rel="noopener">Zhen Zhang</a><sup>1,*</sup></span>
             <span class="author-name"><a href="https://wenfangsun.cn/" target="_blank" rel="noopener">Wenfang Sun</a><sup>2,*</sup></span>
             <span class="author-name">Cheng Li<sup>3</sup></span>
-            <span class="author-name">Le Wu<sup>1,†</sup></span>
+            <span class="author-name">Le Wu<sup>1,&dagger;</sup></span>
           </div>
           <div class="author-row">
             <span class="author-name">Hefei Xu<sup>1</sup></span>
@@ -1370,367 +1705,500 @@
             <span><sup>2</sup>University of Amsterdam</span>
             <span><sup>3</sup>Jianghuai Advance Technology Center</span>
           </div>
-          <div class="author-notes">* Equal contribution &nbsp;·&nbsp; † Corresponding author</div>
+          <div class="author-notes">* Equal contribution &nbsp;&middot;&nbsp; &dagger; Corresponding author</div>
         </div>
 
         <div class="hero-actions">
-          <a class="btn" href="#citation">📄 Paper (arXiv)</a>
-          <a class="btn btn-primary" href="https://github.com/Zhangzhen258/ViDeR" target="_blank" rel="noopener">💻 Code (GitHub)</a>
-          <a class="btn btn-chip" href="#method">⚡ Try Interactive Demo</a>
-          <a class="btn" href="#results">📊 Explore Results</a>
+          <a class="btn btn-primary" href="https://arxiv.org/abs/2611.40308" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            Paper
+          </a>
+          <a class="btn" href="https://github.com/Zhangzhen258/ViDeR" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+            Code (GitHub)
+          </a>
+          <a class="btn" href="#results">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            Results
+          </a>
+          <a class="btn" href="#citation">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/></svg>
+            BibTeX
+          </a>
         </div>
 
-        <!-- Animated Hero Ticker -->
-        <div class="ticker" id="heroTicker">
-          <div class="ticker-top">
-            <span id="tickerBench">MATHVERSE · SAME FINAL ANSWER (60°)</span>
-            <div class="ticker-dots" id="tickerDots"></div>
+        <div class="hero-switcher" id="heroSwitcher" aria-label="Reasoning trace comparison examples">
+          <div class="hs-bar hs-prior">
+            <span class="hs-label">TTRV</span>
+            <div><span class="hs-strike" id="hsPriorText"></span></div>
           </div>
-          <div class="ticker-row bad" id="tickerBadRow">
-            <span class="ticker-label">TTRV · PRIOR</span>
-            <span class="strike-wrap" id="tickerBadText"></span>
-            <span class="pill pill-bad" id="tickerBadTag"></span>
-          </div>
-          <div class="ticker-row good" id="tickerGoodRow">
-            <span class="ticker-label">ViDeR · SEEN</span>
-            <span id="tickerGoodText"></span>
-            <span class="pill pill-good" id="tickerGoodTag"></span>
-          </div>
-        </div>
-
-        <p class="hero-tagline">Attend the evidence. Occlude to verify. Reward what actually sees.</p>
-      </div>
-
-      <!-- KPI Strip -->
-      <div class="facts reveal" id="kpiStrip">
-        <div class="fact">
-          <div class="fact-num" data-count="6" data-suffix=" / 6">0 / 6</div>
-          <div class="fact-label">Backbones Won</div>
-          <div class="fact-sub">Highest average across 4 VLM families (Qwen3.5, InternVL3, Ministral 3, Gemma 4)</div>
-        </div>
-        <div class="fact">
-          <div class="fact-num" data-count="14.76" data-prefix="+" data-decimals="2">+0.00</div>
-          <div class="fact-label">Peak Gain (InternVL3-1B)</div>
-          <div class="fact-sub">47.87 → 62.63 average across 8 benchmarks (+3.59 over TTRV)</div>
-        </div>
-        <div class="fact">
-          <div class="fact-num" data-count="3" data-suffix="× lower">0× lower</div>
-          <div class="fact-label">Subset Variance</div>
-          <div class="fact-sub">Reduces adaptation-subset std to ~1/3× while lifting mean by +2.67%</div>
-        </div>
-        <div class="fact">
-          <div class="fact-num" data-count="0">0</div>
-          <div class="fact-label">Labels Needed</div>
-          <div class="fact-sub">No ground-truth answers, no region boxes — only 20 unlabeled test examples</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Section 1: Interactive Examples -->
-    <section class="block container reveal" id="examples">
-      <div class="sec-eyebrow">Motivation &amp; Qualitative Contrast</div>
-      <h2 class="sec-title">Same answer. <em>Different</em> evidence.</h2>
-      <p class="sec-desc">
-        Answer-consensus test-time RL gives identical rewards to every response that reaches the same final answer—whether it inspected the image or guessed via language priors. Click a benchmark below to compare reasoning traces and rewards.
-      </p>
-
-      <div class="toolbar">
-        <div class="tab-group" id="caseTabs">
-          <button class="tab-btn active" data-case="0">MathVerse</button>
-          <button class="tab-btn" data-case="1">RealWorldQA</button>
-          <button class="tab-btn" data-case="2">AI2D</button>
-          <button class="tab-btn" data-case="3">CAPTURe</button>
-        </div>
-        <button class="ctrl-btn" id="casePlayBtn">⏸ Pause</button>
-      </div>
-      <div class="progress-track"><div class="progress-fill" id="caseProgress"></div></div>
-
-      <div class="case-prompt-bar">
-        <div><strong id="caseMeta">MATHVERSE · UNGROUNDED SHORTCUT</strong><span id="caseQuestion"></span></div>
-        <span class="pill pill-accent" id="caseAnswerPill"></span>
-      </div>
-
-      <div class="compare-grid">
-        <div class="compare-card">
-          <div class="card-head">
-            <div class="method-title">TTRV <span class="pill pill-bad" id="ttrvStatus">✕ Prior shortcut</span></div>
-            <span class="pill pill-bad">Answer Consensus Only</span>
-          </div>
-          <div class="trace-box" id="ttrvTrace"></div>
-          <div class="metric-row">
-            <div class="metric-box"><span>Occlusion Log-Prob Drop</span><strong id="ttrvDrop" style="color:var(--bad)"></strong></div>
-            <div class="metric-box"><span>TTRV Reward p(a)</span><strong id="ttrvReward"></strong></div>
-          </div>
-          <div class="outcome-line"><b>→</b><span id="ttrvOutcome"></span></div>
-        </div>
-
-        <div class="compare-card vider">
-          <div class="card-head">
-            <div class="method-title">ViDeR <span class="pill pill-good" id="viderStatus">✓ Visually grounded</span></div>
-            <span class="pill pill-accent">Consensus × Visual Dependence</span>
-          </div>
-          <div class="trace-box" id="viderTrace"></div>
-          <div class="metric-row">
-            <div class="metric-box"><span>Occlusion Log-Prob Drop</span><strong id="viderDrop" style="color:var(--good)"></strong></div>
-            <div class="metric-box"><span>ViDeR Reward p(a)(1 + S)</span><strong id="viderReward" style="color:var(--accent)"></strong></div>
-          </div>
-          <div class="outcome-line"><b>→</b><span id="viderOutcome"></span></div>
-        </div>
-      </div>
-
-      <div class="figure-panel" style="margin-top: 22px;">
-        <img src="assets/motivation.png" alt="ViDeR motivation diagram" class="zoomable" loading="lazy" />
-        <div class="figure-caption">
-          <strong>Figure 1 (Paper):</strong> Answer-consensus rewards cannot separate visually faithful reasoning from language-prior shortcuts when rollouts converge on the same answer. Click the figure to zoom.
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 2: Interactive Method -->
-    <section class="block container reveal" id="method">
-      <div class="sec-eyebrow">Method</div>
-      <h2 class="sec-title">Attend the evidence. <em>Occlude</em> to verify.</h2>
-      <p class="sec-desc">
-        ViDeR locates the image patches each reasoning trace attends to, blacks out the top-&rho;% regions while preserving surrounding context, and teacher-forces the same response to measure how sharply its token likelihood drops.
-      </p>
-
-      <div class="figure-panel">
-        <img src="assets/framework.png" alt="ViDeR framework overview" class="zoomable" loading="lazy" />
-        <div class="figure-caption">
-          <strong>Overview of ViDeR:</strong> (1) Reasoning-token attention aggregates over visual patches to select top-<em>k</em> regions &Hscr;<sub>i</sub>; (2) Teacher-forcing the same response under the original and occluded image yields token-level likelihood drops <em>d<sub>i,t</sub></em>; (3) Attention-weighted aggregation produces <em>S<sub>i</sub></em>, modulating the consensus reward via <em>R<sub>i</sub> = p(a<sub>i</sub>)(1 + S<sub>i</sub>)</em>.
-        </div>
-      </div>
-
-      <!-- Interactive Lab 1: Attention-Guided Occlusion -->
-      <div class="sub-head">
-        <span class="step-num">1</span>
-        <h3>Interactive Attention-Guided Occlusion Lab</h3>
-      </div>
-
-      <div class="lab-card">
-        <div class="patch-stage">
-          <div class="toolbar" style="margin-bottom:0;">
-            <div class="tab-group" id="traceModeTabs">
-              <button class="tab-btn active" data-mode="grounded">Visually Grounded Trace</button>
-              <button class="tab-btn" data-mode="prior">Language-Prior Shortcut</button>
+          <div class="hs-bar hs-vider">
+            <span class="hs-label">ViDeR</span>
+            <div class="hs-vider-content" id="hsViderWrap">
+              <span id="hsViderText"></span>
+              <span class="hs-vision-tag" id="hsVisionTag"></span>
             </div>
           </div>
-
-          <div class="patch-grid" id="patchGrid" aria-label="Attention heatmap and occlusion grid"></div>
-
-          <div class="slider-block">
-            <div class="slider-head">
-              <span>Occlusion Ratio &rho; (Top-k Attended Patches)</span>
-              <span class="slider-val" id="rhoVal">60% (Optimal)</span>
-            </div>
-            <input type="range" id="rhoSlider" min="0" max="100" step="20" value="60" />
-            <div style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--faint);margin-top:4px;">
-              <span>0%</span><span>20%</span><span>40%</span><span style="color:var(--accent);font-weight:700;">60%★</span><span>80%</span><span>100%</span>
-            </div>
-          </div>
-          <p style="margin:0;font-size:13px;color:var(--muted);" id="rhoHint">
-            At &rho; = 60%, ViDeR blacks out the attended visual evidence while keeping contextual cues intact—maximizing contrast between grounded and prior-driven traces.
-          </p>
+          <div class="hs-dots" id="hsDots"></div>
         </div>
 
-        <div>
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-            <strong style="font-size:14.5px;">Token-Level Likelihood Contrast (Teacher-Forced)</strong>
-            <span class="pill pill-accent">No new rollout</span>
+        <div class="kpi-strip">
+          <div class="kpi-item">
+            <div class="kpi-num">6 / 6</div>
+            <div class="kpi-label">Backbones Won</div>
+            <div class="kpi-sub">Highest 8-benchmark mean across Qwen3.5, InternVL3, Ministral 3 &amp; Gemma 4</div>
           </div>
-          <div class="token-list" id="tokenList"></div>
-          <div class="score-summary">
-            <div class="score-chip"><small>Visual Score S<sub>i</sub></small><strong id="simScore">0.68</strong></div>
-            <div class="score-chip"><small>Reward Multiplier</small><strong id="simMult">1.68×</strong></div>
-            <div class="score-chip"><small>Verdict</small><strong id="simVerdict" style="font-size:13.5px;">Reinforced ↑</strong></div>
+          <div class="kpi-item">
+            <div class="kpi-num">+14.76</div>
+            <div class="kpi-label">Peak Avg. Gain</div>
+            <div class="kpi-sub">47.87 &rarr; 62.63 on InternVL3-1B (+3.59 over TTRV; +4.68 on InternVL3-2B)</div>
           </div>
-        </div>
-      </div>
-
-      <!-- Interactive Lab 2: Reward Modulation Explorer -->
-      <div class="sub-head">
-        <span class="step-num">2</span>
-        <h3>Interactive Reward Modulation Gate</h3>
-      </div>
-
-      <div class="lab-card">
-        <div style="display:flex;flex-direction:column;gap:14px;">
-          <div class="toolbar" style="margin-bottom:0;">
-            <div class="tab-group" id="gatePresetTabs">
-              <button class="tab-btn active" data-preset="same">Same Answer Tie</button>
-              <button class="tab-btn" data-preset="minority">Minority Rescue</button>
-              <button class="tab-btn" data-preset="consensus">Unanimous Group</button>
-            </div>
+          <div class="kpi-item">
+            <div class="kpi-num">~1/3&times;</div>
+            <div class="kpi-label">Subset Std. Dev.</div>
+            <div class="kpi-sub">Cuts adaptation-subset std from 0.85 to 0.29 while lifting mean by +2.67%</div>
           </div>
-
-          <div class="slider-block">
-            <div class="slider-head"><span>Response A (Grounded) · Answer Freq p(a<sub>A</sub>)</span><span class="slider-val" id="pAVal">0.50</span></div>
-            <input type="range" id="pASlider" min="0.1" max="1.0" step="0.05" value="0.50" />
-            <div class="slider-head" style="margin-top:10px;"><span>Response A · Visual Dependence S<sub>A</sub></span><span class="slider-val" id="sAVal">0.72</span></div>
-            <input type="range" id="sASlider" min="0.0" max="0.95" step="0.05" value="0.72" />
+          <div class="kpi-item">
+            <div class="kpi-num">20</div>
+            <div class="kpi-label">Unlabeled Examples</div>
+            <div class="kpi-sub">Zero answer labels, zero region annotations, fixed &rho; = 60% everywhere</div>
           </div>
-
-          <div class="slider-block">
-            <div class="slider-head"><span>Response B (Prior Shortcut) · Answer Freq p(a<sub>B</sub>)</span><span class="slider-val" id="pBVal">0.50</span></div>
-            <input type="range" id="pBSlider" min="0.1" max="1.0" step="0.05" value="0.50" />
-            <div class="slider-head" style="margin-top:10px;"><span>Response B · Visual Dependence S<sub>B</sub></span><span class="slider-val" id="sBVal">0.08</span></div>
-            <input type="range" id="sBSlider" min="0.0" max="0.95" step="0.05" value="0.08" />
-          </div>
-        </div>
-
-        <div style="display:flex;flex-direction:column;justify-content:center;">
-          <div class="decision-card" id="ttrvGateCard">
-            <div class="card-head">
-              <strong>TTRV (Answer Consensus)</strong>
-              <span class="pill pill-bad" id="ttrvGateVerdict">Tied — zero gradient</span>
-            </div>
-            <div class="reward-bar-wrap">
-              <div class="r-bar-row"><span>Resp A (Seen)</span><div class="r-track"><div class="r-fill" id="ttrvBarA" style="background:var(--accent)"></div></div><span id="ttrvNumA">0.50</span></div>
-              <div class="r-bar-row"><span>Resp B (Prior)</span><div class="r-track"><div class="r-fill" id="ttrvBarB" style="background:var(--bad)"></div></div><span id="ttrvNumB">0.50</span></div>
-            </div>
-          </div>
-
-          <div class="decision-card highlight" id="viderGateCard">
-            <div class="card-head">
-              <strong>ViDeR (Visual-Dependence Reward)</strong>
-              <span class="pill pill-good" id="viderGateVerdict">Resp A wins (+0.32)</span>
-            </div>
-            <div class="reward-bar-wrap">
-              <div class="r-bar-row"><span>Resp A (Seen)</span><div class="r-track"><div class="r-fill" id="viderBarA" style="background:var(--accent)"></div></div><span id="viderNumA">0.86</span></div>
-              <div class="r-bar-row"><span>Resp B (Prior)</span><div class="r-track"><div class="r-fill" id="viderBarB" style="background:var(--bad)"></div></div><span id="viderNumB">0.54</span></div>
-            </div>
-          </div>
-
-          <div class="eq-box">R<sub>i</sub> = p(a<sub>i</sub>) · (1 + S<sub>i</sub>) &nbsp;&nbsp;|&nbsp;&nbsp; Optimized with GRPO</div>
         </div>
       </div>
     </section>
 
     <!-- Abstract Band -->
-    <section class="band reveal" id="abstract">
-      <div class="container band-grid">
-        <h2>Abstract</h2>
-        <p>
-          Consensus-based test-time reinforcement learning adapts vision-language models on unlabeled test data by rewarding agreement among sampled answers. Yet responses with the same final answer can differ in their reliance on visual evidence: some draw on the image, while others arrive at that answer primarily through language priors. Answer-consensus rewards do not distinguish between them. Our key insight is that visual dependence should be tested on the evidence each response actually uses rather than on the image as a whole: attention indicates where a response's reasoning looks, and occluding only those regions while keeping the rest of the image reveals whether that reasoning needs them. We propose Visual-Dependence Reward (ViDeR), which augments answer consensus with a response-specific measure of sensitivity to visual evidence. Rather than perturbing the entire image, ViDeR uses each response's reasoning-token attention to identify candidate evidence and selectively occludes the corresponding regions. It then scores the same response under the original and occluded images, measuring the attention-weighted decrease in token likelihood. This score estimates how strongly the response depends on the selected visual evidence and modulates its answer-frequency reward. Consequently, responses with identical final answers can receive different learning signals, without requiring answer labels or region annotations. Across eight benchmarks and six backbones, ViDeR achieves the highest average benchmark score on each backbone among the evaluated methods.
-        </p>
+    <section class="band" id="abstract">
+      <div class="container">
+        <div class="abstract-wrap">
+          <div class="abstract-head">
+            <h2>Abstract</h2>
+          </div>
+          <div class="abstract-card">
+            <p>
+              Consensus-based test-time reinforcement learning adapts vision-language models on unlabeled test data by rewarding agreement among sampled answers. Yet responses with the same final answer can differ in their reliance on visual evidence: some draw on the image, while others arrive at that answer primarily through language priors. Answer-consensus rewards do not distinguish between them. Our key insight is that visual dependence should be tested on the evidence each response actually uses rather than on the image as a whole: attention indicates where a response's reasoning looks, and occluding only those regions while keeping the rest of the image reveals whether that reasoning needs them. We propose <strong>Visual-Dependence Reward (ViDeR)</strong>, which augments answer consensus with a response-specific measure of sensitivity to visual evidence. Rather than perturbing the entire image, ViDeR uses each response's reasoning-token attention to identify candidate evidence and selectively occludes the corresponding regions. It then scores the same response under the original and occluded images, measuring the attention-weighted decrease in token likelihood. This score estimates how strongly the response depends on the selected visual evidence and modulates its answer-frequency reward. Consequently, responses with identical final answers can receive different learning signals, without requiring answer labels or region annotations. Across eight benchmarks and six backbones, ViDeR achieves the highest average benchmark score on each backbone among the evaluated methods.
+            </p>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- Section 3: Interactive Results -->
-    <section class="block container reveal" id="results">
-      <div class="sec-eyebrow">Experimental Results</div>
-      <h2 class="sec-title">Six backbones. Eight benchmarks. <em>Every</em> average won.</h2>
-      <p class="sec-desc">
-        All methods adapt on 20 unlabeled test examples per benchmark for 2 epochs with identical GRPO budgets. Switch tabs and backbones below to inspect exact benchmark scores, component ablations, and robustness analyses.
+    <!-- Section 1: Motivation & Real Benchmark Qualitative Contrast -->
+    <section class="section container" id="motivation">
+      <div class="sec-eyebrow">Motivation</div>
+      <h2 class="sec-title">Same answer. <em>Different</em> evidence.</h2>
+      <p class="sec-lead">
+        When multiple rollouts agree on an option, frequency-based rewards assign identical credit to every response in that answer group—even when one inspects the visual scene and another guesses via language priors.
       </p>
 
-      <div class="toolbar">
-        <div class="tab-group" id="resultTabs">
-          <button class="tab-btn active" data-rtab="main">Main Benchmarks</button>
-          <button class="tab-btn" data-rtab="ablation">Component Ablation</button>
-          <button class="tab-btn" data-rtab="ttiq">vs. Whole-Image (TTIQ)</button>
-          <button class="tab-btn" data-rtab="analysis">Robustness &amp; Overhead</button>
-        </div>
-      </div>
-
-      <!-- Tab 1: Main Benchmarks -->
-      <div class="chart-panel" id="rtab-main">
-        <div class="sub-pills" id="backbonePills"></div>
-        <div class="legend-row">
-          <span class="legend-item"><span class="leg-dot" style="background:var(--faint)"></span>Pretrained</span>
-          <span class="legend-item"><span class="leg-dot" style="background:var(--card);border:2.5px solid var(--bad)"></span>TTRV (CVPR'26)</span>
-          <span class="legend-item"><span class="leg-dot" style="background:var(--accent)"></span>ViDeR (Ours)</span>
-          <span class="legend-item" style="margin-left:auto;color:var(--faint)">Right column shows ViDeR score &amp; Δ vs TTRV</span>
-        </div>
-        <div class="dumbbell-list" id="dumbbellList"></div>
-      </div>
-
-      <!-- Tab 2: Component Ablation -->
-      <div class="chart-panel hidden" id="rtab-ablation">
-        <p style="margin:0 0 18px;font-size:14px;color:var(--muted);">
-          Average score (%) across all eight benchmarks. Replacing guided occlusion with random masks or attention weighting with uniform weights consistently degrades performance on both backbones.
-        </p>
-        <div class="ablation-grid" id="ablationGrid"></div>
-      </div>
-
-      <!-- Tab 3: vs TTIQ -->
-      <div class="chart-panel hidden" id="rtab-ttiq">
-        <div class="sub-pills" id="ttiqPills">
-          <button class="sub-pill active" data-tm="Qwen3.5-0.8B">Qwen3.5-0.8B (+2.05 AVG)</button>
-          <button class="sub-pill" data-tm="InternVL3-1B">InternVL3-1B (+1.74 AVG)</button>
-        </div>
-        <div class="legend-row">
-          <span class="legend-item"><span class="leg-dot" style="background:var(--card);border:2.5px solid var(--bad)"></span>TTIQ (Whole-Image Blackout)</span>
-          <span class="legend-item"><span class="leg-dot" style="background:var(--accent)"></span>ViDeR (Localized Attention-Guided Occlusion)</span>
-        </div>
-        <div class="dumbbell-list" id="ttiqList"></div>
-      </div>
-
-      <!-- Tab 4: Robustness, Visual Interventions, Rho, Runtime -->
-      <div class="chart-panel hidden" id="rtab-analysis">
-        <div class="analysis-grid">
-          <div class="figure-panel">
-            <img src="assets/adaptation_subset_stability.png" alt="Robustness to adaptation sample selection" class="zoomable" loading="lazy" />
-            <div class="figure-caption"><strong>Adaptation Subset Stability:</strong> ViDeR beats TTRV on all 5 subsets, lifting random-subset mean by +2.67% while cutting std to ~1/3×.</div>
-          </div>
-          <div class="figure-panel">
-            <img src="assets/visual_intervention_ablation.png" alt="Visual intervention strategy ablation" class="zoomable" loading="lazy" />
-            <div class="figure-caption"><strong>Visual Intervention Strategies:</strong> Attention-guided occlusion consistently outperforms random occlusion, whole-image blackout, and Gaussian noise.</div>
-          </div>
-          <div class="figure-panel">
-            <img src="assets/occlusion_ratio_panels.png" alt="Occlusion ratio ablation" class="zoomable" loading="lazy" />
-            <div class="figure-caption"><strong>Occlusion Ratio (&rho;):</strong> Both backbones peak cleanly at &rho; = 60%, staying within ~1.5% across 40%–80%.</div>
-          </div>
-          <div class="figure-panel">
-            <img src="assets/runtime_comparison_centered.png" alt="End-to-end runtime comparison" class="zoomable" loading="lazy" />
-            <div class="figure-caption"><strong>Runtime Overhead:</strong> ViDeR adds ~3 minutes end-to-end on Qwen3.5-0.8B while improving performance across benchmarks.</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="callout">
-        <div class="callout-icon">★</div>
+      <!-- Balanced Two-Column Layout for Single-Column Figure 1 -->
+      <div class="motivation-split">
         <div>
-          <h4>Consistent gains without labels, extra rollouts, or backbone-specific tuning.</h4>
-          <p>Using a single fixed occlusion ratio (&rho; = 60%), ViDeR wins the 8-benchmark average on all 6 backbones (up to +14.76 over pretrained on InternVL3-1B and +4.68 over TTRV on InternVL3-2B) and beats whole-image blackout (TTIQ) by +1.74 to +2.05 points.</p>
+          <h3 class="sub-heading">Why Answer Consensus Alone Is Insufficient</h3>
+          <p style="margin:0;color:var(--muted);font-size:15px;">
+            In visual reasoning, a final multiple-choice letter or number compresses an entire chain of perception into a discrete symbol. Supervision based solely on answer frequency $p(a_i)$ suffers from three structural blind spots:
+          </p>
+          <div class="insight-list">
+            <div class="insight-card">
+              <h4>1. Shortcut reinforcement within the right answer</h4>
+              <p>A trace claiming <em>"no visible Walgreens, but drivers typically turn right"</em> receives the exact same consensus reward as a trace that reads the Walgreens sign on the right building.</p>
+            </div>
+            <div class="insight-card">
+              <h4>2. Zero learning signal under unanimous agreement</h4>
+              <p>Whenever all sampled rollouts agree on the same answer ($p(a_i)=1$), consensus rewards become constant across the group, collapsing GRPO advantages to zero.</p>
+            </div>
+            <div class="insight-card">
+              <h4>3. Trace-specific evidence vs. whole-image removal</h4>
+              <p>Blacking out the entire image only tests whether <em>an</em> image is present. Testing whether a reasoning trace used specific evidence requires occluding the regions <em>that trace</em> attended to while preserving surrounding context.</p>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="figure-card single-col">
+            <img src="assets/motivation.png" alt="Motivation of ViDeR" class="zoomable" />
+            <div class="figure-caption">
+              <strong>Motivation:</strong> Rollouts $O_1$ and $O_2$ reach the same answer (D), so TTRV assigns equal rewards. ViDeR rewards $O_2$ higher by verifying its reliance on attended visual evidence. <em>(Click figure to zoom)</em>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Section 4: Qualitative Gallery -->
-    <section class="block container reveal" id="qualitative">
-      <div class="sec-eyebrow">Qualitative Gallery</div>
-      <h2 class="sec-title">Seeing the <em>difference</em> across benchmarks.</h2>
-      <p class="sec-desc">
-        Inspect side-by-side reasoning traces from the supplementary material across all eight benchmarks, including representative failure modes. Click any image to zoom.
+    <!-- Section 2: Method -->
+    <section class="section container" id="method">
+      <div class="sec-eyebrow">Method</div>
+      <h2 class="sec-title">Attend the evidence. <em>Occlude</em> to verify.</h2>
+      <p class="sec-lead">
+        ViDeR probes each sampled response through a response-specific counterfactual intervention—measuring how strongly its reasoning tokens depend on the visual regions they actually attended to.
       </p>
 
-      <div class="toolbar">
-        <div class="tab-group" id="qualTabs">
-          <button class="tab-btn active" data-qtab="0">Prior-Driven Errors (SEED / MME / CRPE / CAPTURe)</button>
-          <button class="tab-btn" data-qtab="1">Ungrounded Shortcuts (MathVerse / MathVista / RealWorldQA / AI2D)</button>
-          <button class="tab-btn" data-qtab="2">Failure Cases &amp; Boundaries</button>
+      <div class="figure-card">
+        <img src="assets/framework.png" alt="Overview of ViDeR" class="zoomable" />
+        <div class="figure-caption">
+          <strong>Overview of ViDeR:</strong> <strong>(a)</strong> Sample a group of $G$ responses and compute empirical answer frequencies $p(a_i)$. <strong>(b)</strong> Aggregate reasoning-token attention over image tokens to black out the top-$\rho\%$ regions $\mathcal{H}_i$, then teacher-force the <em>same</em> response under $I$ and $\widetilde{I}_i$ to measure token-level likelihood drops. <strong>(c)</strong> Weight token scores by attention on $\mathcal{H}_i$ to form $S_i$ and modulate consensus reward via $R_i = p(a_i)(1 + S_i)$ for GRPO. <em>(Click figure to zoom)</em>
         </div>
       </div>
 
-      <div class="figure-panel" id="qualPanel">
-        <img id="qualImg" src="assets/first_case.png" alt="Qualitative comparison" class="zoomable" loading="lazy" />
-        <div class="figure-caption" id="qualCap">
-          <strong>Prior-Driven Errors:</strong> On SEED, MME, CRPE, and CAPTURe, TTRV converges on plausible prior claims ("scissors have two handles", "common design in modern kitchens"), whereas ViDeR verifies visible objects, positions, and counts directly from the image.
+      <!-- Exact 3-Step Paper Formulation -->
+      <div class="method-steps">
+        <div class="m-card">
+          <div class="m-step-head">
+            <span class="m-num">1</span>
+            <h3>Trace-Specific Guided Occlusion</h3>
+          </div>
+          <p>
+            For each response $o_i$, we accumulate attention from reasoning tokens $t \in \mathcal{T}_i$ to visual tokens $v \in \mathcal{P}$ across heads and full-attention layers, and black out the top $k = \operatorname{round}(\rho|\mathcal{P}|)$ regions ($\rho = 60\%$):
+          </p>
+          <div class="formula-box">
+            $$u_{i,v}=\sum_{t\in\mathcal{T}_i} A_{i,t,v}, \quad \mathcal{H}_i=\operatorname{TopK}_{v\in\mathcal{P}}(u_{i,v},k)$$
+          </div>
+        </div>
+
+        <div class="m-card">
+          <div class="m-step-head">
+            <span class="m-num">2</span>
+            <h3>Fixed-Response Likelihood Drop</h3>
+          </div>
+          <p>
+            Without generating new rollouts, we teacher-force $o_i$ under $I$ and $\widetilde{I}_i=\operatorname{Occ}(I,\mathcal{H}_i)$. Positive log-likelihood drops $d_{i,t}=\max(\ell^{I}_{i,t}-\ell^{\mathrm{occ}}_{i,t},0)$ are bounded to $[0,1)$ and anchored by top-choice proximity $\alpha_{i,t}=\exp(\ell^{I}_{i,t}-\ell^{\max}_{i,t})$:
+          </p>
+          <div class="formula-box">
+            $$s_{i,t}=\alpha_{i,t}\,\frac{d_{i,t}}{1+d_{i,t}}$$
+          </div>
+        </div>
+
+        <div class="m-card">
+          <div class="m-step-head">
+            <span class="m-num">3</span>
+            <h3>Visual-Dependence Reward</h3>
+          </div>
+          <p>
+            Weighting each reasoning token by its attention mass $w_{i,t}=\sum_{v\in\mathcal{H}_i}A_{i,t,v}$ isolates tokens that looked at the removed evidence, yielding response score $S_i$ to modulate answer frequency $p(a_i)$ in GRPO:
+          </p>
+          <div class="formula-box">
+            $$S_i=\frac{\sum_{t\in\mathcal{T}_i}w_{i,t}s_{i,t}}{\sum_{t\in\mathcal{T}_i}w_{i,t}+\epsilon}, \quad R_i=p(a_i)\bigl(1+S_i\bigr)$$
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Results -->
+    <section class="section container" id="results">
+      <div class="res-head-split">
+        <div>
+          <div class="sec-eyebrow">Results</div>
+          <h2 class="res-big-title">Same model. Same budget.<br /><em>+14.76</em> peak points.</h2>
+        </div>
+        <p class="res-head-note">
+          Evaluated across eight visual reasoning benchmarks and six VLM backbones.<br />
+          20 unlabeled test examples per benchmark, 2 epochs, fixed $\rho = 60\%$.
+        </p>
+      </div>
+
+      <div class="res-shell">
+        <div class="res-shell-top">
+          <div class="seg-tabs" id="resTabs">
+            <button class="seg-btn active" data-rtab="main" type="button">By benchmark</button>
+            <button class="seg-btn" data-rtab="ablations" type="button">Components</button>
+            <button class="seg-btn" data-rtab="interventions" type="button">Interventions</button>
+            <button class="seg-btn" data-rtab="figures" type="button">Analysis plots</button>
+          </div>
+        </div>
+
+        <!-- Pane 1: By benchmark (Precision Dumbbell + Vertical Gridlines + Reference Tick) -->
+        <div class="res-pane" id="rtab-main">
+          <div class="chart-controls">
+            <div class="model-chips" id="dbModelChips"></div>
+          </div>
+
+          <div class="chart-legend">
+            <span class="leg-entry"><span class="leg-ring"></span> TTRV (CVPR'26)</span>
+            <span class="leg-entry"><span class="leg-dot-purple"></span> ViDeR (Ours)</span>
+            <span class="leg-sep">|</span>
+            <span class="leg-entry"><span class="leg-tick"></span> Pretrained backbone</span>
+          </div>
+
+          <div class="db-chart" id="dbChartRows"></div>
+          <div class="db-axis-row">
+            <div></div>
+            <div class="db-axis-ticks" id="dbAxisTicks"></div>
+            <div></div>
+            <div></div>
+          </div>
+
+          <div class="chart-foot" id="dbChartFoot">
+            Accuracy (%) across 8 visual reasoning benchmarks. Right columns show TTRV &rarr; <strong>ViDeR</strong> and net gain; hover any row to inspect Pretrained, EM-FT, TTRL, TTRV, and ViDeR scores.
+          </div>
+
+          <details class="raw-drawer">
+            <summary>Show complete numerical matrix (Pretrained, EM-FT, TTRL, TTRV, ViDeR)</summary>
+            <div class="table-scroll">
+              <table class="academic-table" aria-label="Comparison across eight visual benchmarks">
+                <thead>
+                  <tr>
+                    <th>Method</th>
+                    <th>MathVerse</th>
+                    <th>MathVista</th>
+                    <th>SEED</th>
+                    <th>MME</th>
+                    <th>RealWorldQA</th>
+                    <th>CAPTURe</th>
+                    <th>AI2D</th>
+                    <th>CRPE</th>
+                    <th class="col-avg">AVG</th>
+                  </tr>
+                </thead>
+                <tbody id="mainTableBody"></tbody>
+              </table>
+            </div>
+          </details>
+        </div>
+
+        <!-- Pane 2: Components (Interactive Progress Bars + Toggle Switches + Reference Ticks) -->
+        <div class="res-pane hidden" id="rtab-ablations">
+          <div class="comp-top-bar">
+            <div class="seg-tabs" id="compVariantTabs">
+              <button class="seg-btn" data-cvar="pre" type="button">Pretrained</button>
+              <button class="seg-btn" data-cvar="only_p" type="button">Only freq. p</button>
+              <button class="seg-btn" data-cvar="only_s" type="button">Only visual S</button>
+              <button class="seg-btn" data-cvar="no_occ" type="button">w/o guided occ.</button>
+              <button class="seg-btn" data-cvar="no_w" type="button">w/o attn. weight</button>
+              <button class="seg-btn active" data-cvar="vider" type="button">ViDeR</button>
+            </div>
+            <div class="switch-group">
+              <label class="sw-label on" id="swGuided">
+                <span class="sw-pill"></span>
+                <span>Guided occlusion</span>
+              </label>
+              <label class="sw-label on" id="swWeight">
+                <span class="sw-pill"></span>
+                <span>Attention weighting</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="comp-bars" id="compBarsContainer"></div>
+
+          <div class="chart-foot">
+            8-benchmark average score (%). The dark vertical tick marks answer-consensus alone (<em>Only empirical frequency p</em>: 64.25 on Qwen3.5-0.8B, 58.97 on InternVL3-1B). Bottom rows report InternVL3-1B across unlabeled adaptation budgets $N \in \{10, 20, 50\}$ (dark tick marks TTRV at 59.04).
+          </div>
+        </div>
+
+        <!-- Pane 3: Interventions (4 Intervention Strategies Segmented Bars + vs. TTIQ Dumbbell) -->
+        <div class="res-pane hidden" id="rtab-interventions">
+          <div class="chart-controls">
+            <div class="model-chips" id="intvModeChips">
+              <button class="m-chip active" data-imode="strategies" type="button">4 Intervention Strategies</button>
+              <button class="m-chip" data-imode="ttiq-qwen" type="button">vs. TTIQ · Qwen3.5-0.8B (+2.05)</button>
+              <button class="m-chip" data-imode="ttiq-intern" type="button">vs. TTIQ · InternVL3-1B (+1.74)</button>
+            </div>
+          </div>
+
+          <div id="intvStrategyView">
+            <div class="chart-legend">
+              <span class="leg-entry"><span class="leg-dot-purple" style="background:#75649B;"></span> 1st-place benchmarks</span>
+              <span class="leg-entry"><span class="leg-dot-purple" style="background:#b9add6;"></span> Runner-up</span>
+              <span class="leg-entry"><span class="leg-dot-purple" style="background:#e5e0f0;"></span> 3rd / 4th place</span>
+            </div>
+            <div class="intv-stack-list" id="intvStackList"></div>
+            <div class="chart-foot">
+              Rank distribution across all 16 per-benchmark evaluations (8 benchmarks &times; 2 backbones: Qwen3.5-0.8B and InternVL3-1B), alongside each strategy's two-backbone mean score.
+            </div>
+          </div>
+
+          <div id="intvDumbbellView" class="hidden">
+            <div class="chart-legend">
+              <span class="leg-entry"><span class="leg-ring"></span> TTIQ&dagger; (Whole-image blackout)</span>
+              <span class="leg-entry"><span class="leg-dot-purple"></span> ViDeR (Localized guided occlusion)</span>
+              <span class="leg-sep">|</span>
+              <span class="leg-entry"><span class="leg-tick"></span> Pretrained backbone</span>
+            </div>
+            <div class="db-chart" id="ttiqChartRows"></div>
+            <div class="db-axis-row">
+              <div></div>
+              <div class="db-axis-ticks" id="ttiqAxisTicks"></div>
+              <div></div>
+              <div></div>
+            </div>
+            <div class="chart-foot">
+              Under identical adaptation samples, training settings, and evaluation sets, localized trace-attended occlusion consistently outperforms whole-image removal.
+            </div>
+          </div>
+        </div>
+
+        <!-- Pane 4: Crisp High-DPI & Vector Analysis Plots -->
+        <div class="res-pane hidden" id="rtab-figures">
+          <div class="two-col-grid">
+            <div class="figure-card">
+              <img src="assets/adaptation_subset_stability.svg" alt="Robustness to adaptation sample selection" class="zoomable" />
+              <div class="figure-caption">
+                <strong>Adaptation Subset Stability:</strong> InternVL3-1B evaluated on the default 20-sample subset and 4 random subsets. ViDeR wins all 5 sets, lifting random-subset mean by +2.67% (61.81 vs. 59.14) and reducing std to ~1/3&times; (0.29 vs. 0.85).
+              </div>
+            </div>
+
+            <div class="figure-card">
+              <img src="assets/visual_intervention_ablation.png" alt="Visual intervention strategies" class="zoomable" />
+              <div class="figure-caption">
+                <strong>Visual Intervention Strategies:</strong> Attention-guided occlusion consistently achieves the highest 8-benchmark mean across both backbones compared with whole-image blackening, Gaussian noise, and random occlusion.
+              </div>
+            </div>
+
+            <div class="figure-card">
+              <img src="assets/occlusion_ratio_panels.png" alt="Effect of occlusion ratio rho" class="zoomable" />
+              <div class="figure-caption">
+                <strong>Occlusion Ratio $\rho$:</strong> Both Qwen3.5-0.8B and InternVL3-1B exhibit a shared optimum at $\rho = 60\%$, remaining within ~1.5% across $\rho \in [40\%, 80\%]$.
+              </div>
+            </div>
+
+            <div class="figure-card">
+              <img src="assets/runtime_comparison_centered.png" alt="End-to-end runtime comparison" class="zoomable" />
+              <div class="figure-caption">
+                <strong>End-to-End Runtime:</strong> Because ViDeR reuses sampled rollouts via teacher-forcing rather than regenerating responses, it adds ~3 minutes on Qwen3.5-0.8B while improving accuracy across benchmarks.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="res-callout">
+        <span class="res-callout-glyph">&approx;</span>
+        <div>
+          <h4>Wins every backbone average without labels, extra rollouts, or per-model tuning.</h4>
+          <p>Using a single fixed occlusion ratio (&rho; = 60%), ViDeR lifts InternVL3-1B by <strong>+14.76</strong> points over pretrained (+3.59 over TTRV), rescues CAPTURe counting on Qwen3.5-2B (+14.76 over TTRV) and InternVL3-2B (+23.98 over TTRV), and beats whole-image blackout (TTIQ) on both evaluated backbones.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Qualitative -->
+    <section class="section container" id="qualitative">
+      <div class="sec-eyebrow">Qualitative</div>
+      <h2 class="sec-title">Seeing the <em>difference</em>—and its boundaries.</h2>
+      <p class="sec-lead">
+        Side-by-side test-time reasoning traces from the adapted models across all eight benchmarks, followed by representative failure boundaries.
+      </p>
+
+      <div class="filter-bar">
+        <div class="tab-strip" id="caseGroupTabs">
+          <button class="tab-btn active" data-cgroup="shortcut" type="button">Right Answer, Wrong Reason</button>
+          <button class="tab-btn" data-cgroup="wrong" type="button">Wrong Answer from Priors</button>
+        </div>
+      </div>
+
+      <div class="bench-pills" id="caseBenchPills"></div>
+
+      <div class="case-stage" style="margin-bottom:46px;">
+        <div class="case-layout">
+          <div class="case-stimulus">
+            <div class="stimulus-top">
+              <span class="bench-tag" id="cBenchTag">MathVerse</span>
+              <span class="issue-badge" id="cIssueBadge">Visual Misperception</span>
+            </div>
+            <div class="stimulus-img-wrap">
+              <img id="cImg" src="assets/cases/mathverse.png" alt="Benchmark visual input" class="zoomable" />
+            </div>
+            <div class="stimulus-q">
+              <strong>Question</strong>
+              <span id="cQuestion"></span>
+            </div>
+            <div class="stimulus-opts" id="cOptions"></div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;justify-content:space-between;">
+            <div class="case-responses">
+              <div class="resp-card">
+                <div>
+                  <div class="resp-head">
+                    <span class="resp-method">TTRV</span>
+                    <span style="font-size:12px;color:var(--muted);">Answer Consensus Only</span>
+                  </div>
+                  <div class="resp-quote" id="cTtrvText" style="margin-top:12px;"></div>
+                </div>
+                <div class="resp-foot">
+                  <span style="color:var(--faint);">Adapted Output</span>
+                  <span class="ans-badge ans-warn" id="cTtrvAns"></span>
+                </div>
+              </div>
+
+              <div class="resp-card vider">
+                <div>
+                  <div class="resp-head">
+                    <span class="resp-method">ViDeR (Ours)</span>
+                    <span style="font-size:12px;color:var(--accent-deep);font-weight:500;">Visual-Dependence Reward</span>
+                  </div>
+                  <div class="resp-quote" id="cViderText" style="margin-top:12px;"></div>
+                </div>
+                <div class="resp-foot">
+                  <span style="color:var(--accent-deep);font-weight:500;">Adapted Output</span>
+                  <span class="ans-badge ans-right" id="cViderAns"></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="case-note" id="cTakeaway"></div>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="sub-heading">Representative Failure Modes &amp; Boundaries</h3>
+      <p class="sub-desc">
+        Image occlusion verifies whether a reasoning trace relies on visual content, while revealing clear boundaries when question intent or category constraints are misapplied.
+      </p>
+
+      <div class="failure-split">
+        <div class="figure-card">
+          <img src="assets/fail-case-cropped.png" alt="Representative failure cases on MME and SEED" class="zoomable" />
+          <div class="figure-caption">
+            <strong>Representative Failure Modes:</strong> Green highlights accurate visual observations; red marks reasoning errors when interpreting question roles (MME) or aggregating category counts (SEED). <em>(Click to zoom)</em>
+          </div>
+        </div>
+
+        <div class="insight-list" style="margin-top:0;">
+          <div class="insight-card">
+            <h4>Boundary 1: Question Intent vs. Visual Identity</h4>
+            <p>On MME, ViDeR accurately identifies Luke Skywalker inside the red box, yet denies the actor is Mark Hamill by treating character and actor identities as mutually exclusive.</p>
+          </div>
+          <div class="insight-card">
+            <h4>Boundary 2: Constraint Enforcement in Counting</h4>
+            <p>On SEED, ViDeR accurately observes <em>one woman with a stroller</em> and <em>two men in the doorway</em>, but drops the category restriction ("men") when summing to three.</p>
+          </div>
+          <div class="insight-card" style="background:var(--vider-light);border-color:var(--line-strong);">
+            <h4>Future Direction</h4>
+            <p>Combining visual-dependence interventions with counterfactual perturbations on question constraint words (e.g., <em>"actor"</em>, <em>"men"</em>) to jointly ground perception and question semantics.</p>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:42px;">
+        <h3 class="sub-heading">Full Qualitative Comparison Sheets</h3>
+        <p class="sub-desc">Complete side-by-side qualitative sheets across all eight benchmarks (click either sheet to inspect at full resolution).</p>
+        <div class="plate-preview-grid">
+          <div class="plate-card">
+            <img src="assets/first_case.png" alt="Qualitative comparisons on SEED, MME, CRPE, CAPTURe" class="zoomable" loading="lazy" />
+            <div class="figure-caption">
+              <strong>Prior-Driven Wrong Answers:</strong> SEED, MME, CRPE, and CAPTURe — cases where language priors and misperception lead TTRV to wrong answers.
+            </div>
+          </div>
+          <div class="plate-card">
+            <img src="assets/second_case.png" alt="Qualitative comparisons on MathVerse, MathVista, RealWorldQA, AI2D" class="zoomable" loading="lazy" />
+            <div class="figure-caption">
+              <strong>Ungrounded Shortcuts:</strong> MathVerse, MathVista, RealWorldQA, and AI2D — cases where TTRV selects the right option for ungrounded reasons.
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- Citation Band -->
-    <section class="band reveal" id="citation">
+    <section class="band" id="citation">
       <div class="container band-grid">
-        <h2>Citation</h2>
+        <h2>BibTeX</h2>
         <div class="bibtex-card">
-          <button class="copy-btn" id="copyBibBtn">Copy BibTeX</button>
+          <button class="copy-btn" id="copyBibBtn" type="button">Copy BibTeX</button>
 <pre id="bibtexText">@article{zhang2026vider,
   title   = {Same Answer, Different Evidence: Visual Dependence Rewards for Test-Time Reinforcement Learning},
   author  = {Zhang, Zhen and Sun, Wenfang and Li, Cheng and Wu, Le and Xu, Hefei and Du, Yingjun and Hou, Min and Snoek, Cees G. M.},
-  journal = {arXiv preprint},
+  journal = {arXiv preprint arXiv:2611.40308},
   year    = {2026}
 }</pre>
         </div>
@@ -1738,646 +2206,660 @@
     </section>
   </main>
 
-  <footer class="container">
-    <div class="footer-inner">
-      <span>ViDeR · Hefei University of Technology · University of Amsterdam · Jianghuai Advance Technology Center</span>
-      <span><a href="https://github.com/Zhangzhen258/ViDeR" target="_blank" rel="noopener">github.com/Zhangzhen258/ViDeR</a></span>
+  <footer>
+    <div class="container footer-inner">
+      <span><strong>ViDeR</strong> &middot; Hefei University of Technology &middot; University of Amsterdam &middot; Jianghuai Advance Technology Center</span>
+      <span>
+        <a href="https://arxiv.org/abs/2611.40308" target="_blank" rel="noopener">arXiv:2611.40308</a>
+        &nbsp;&middot;&nbsp;
+        <a href="https://github.com/Zhangzhen258/ViDeR" target="_blank" rel="noopener">github.com/Zhangzhen258/ViDeR</a>
+      </span>
     </div>
   </footer>
 
-  <!-- Lightbox -->
-  <div class="lightbox" id="lightbox" role="dialog" aria-label="Image zoom preview">
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-label="Zoomed figure preview">
     <img id="lightboxImg" src="" alt="Zoomed figure" />
   </div>
 
   <script>
-    /* ================= Theme Toggle ================= */
-    const root = document.documentElement;
-    const themeToggle = document.getElementById('themeToggle');
-    function setTheme(t) {
-      root.setAttribute('data-theme', t);
-      themeToggle.textContent = t === 'dark' ? '☀️' : '🌙';
-      try { localStorage.setItem('vider-theme', t); } catch (e) {}
-    }
-    const savedTheme = (() => { try { return localStorage.getItem('vider-theme'); } catch (e) { return null; } })();
-    if (savedTheme) setTheme(savedTheme);
-    themeToggle.addEventListener('click', () => {
-      setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    /* ================= KaTeX Auto-Render ================= */
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.renderMathInElement) {
+        window.renderMathInElement(document.body, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ],
+          throwOnError: false
+        });
+      }
     });
 
-    /* ================= Scroll Progress & Active Nav ================= */
+    /* ================= Scroll Progress & Active Section Highlight ================= */
     const scrollProgress = document.getElementById('scrollProgress');
     const navLinks = [...document.querySelectorAll('.nav-links a')];
-    const sections = navLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+    const trackedSections = navLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+
     window.addEventListener('scroll', () => {
       const h = document.documentElement;
-      const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+      const pct = (h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)) * 100;
       scrollProgress.style.width = Math.min(100, Math.max(0, pct)) + '%';
+
       let current = '';
-      for (const s of sections) {
-        if (window.scrollY >= s.offsetTop - 130) current = '#' + s.id;
+      if (window.innerHeight + window.scrollY >= h.scrollHeight - 24 && trackedSections.length) {
+        current = '#' + trackedSections[trackedSections.length - 1].id;
+      } else {
+        for (const sec of trackedSections) {
+          if (window.scrollY >= sec.offsetTop - 130) current = '#' + sec.id;
+        }
       }
       navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === current));
     }, { passive: true });
 
-    /* ================= Scroll Reveal & KPI Counter ================= */
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach(e => {
-        if (e.isIntersecting) {
-          e.target.classList.add('in');
-          if (e.target.id === 'kpiStrip') animateCounters();
-          io.unobserve(e.target);
-        }
+    /* ================= Hero Minimalist Case Switcher ================= */
+    const heroExamples = [
+      {
+        prior: '“no visible Walgreens; drivers would likely turn right”',
+        vider: "building on right with sign 'Walgreens' → turn right",
+        tag: 'vision · Street'
+      },
+      {
+        prior: '“a pentagon (72°); not listed, pick closest 60°”',
+        vider: 'inscribed regular hexagon has 6 sides → 360° / 6 = 60°',
+        tag: 'vision · MathVerse'
+      },
+      {
+        prior: '“parking behind any vehicle is not possible”',
+        vider: "'white Tesla' parked on right; no space behind it",
+        tag: 'vision · RealWorldQA'
+      },
+      {
+        prior: '“scissors typically have two handles (one for each hand)”',
+        vider: 'no scissors visible on the medical clipboard → 0',
+        tag: 'vision · SEED'
+      },
+      {
+        prior: '“in educational contexts, new moon is a thin crescent (H)”',
+        vider: "stage 'H' is a complete dark circle → new moon",
+        tag: 'vision · AI2D'
+      }
+    ];
+
+    let hsIdx = 0;
+    let hsTimer = null;
+    const hsDots = document.getElementById('hsDots');
+    const hsSwitcher = document.getElementById('heroSwitcher');
+
+    heroExamples.forEach((_, i) => {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'hs-dot' + (i === 0 ? ' active' : '');
+      dot.setAttribute('aria-label', 'Switch to example ' + (i + 1));
+      dot.addEventListener('click', () => {
+        hsIdx = i;
+        renderHeroCase();
+        startHeroTimer();
       });
-    }, { threshold: 0.14 });
-    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+      hsDots.appendChild(dot);
+    });
 
-    let countersDone = false;
-    function animateCounters() {
-      if (countersDone) return;
-      countersDone = true;
-      document.querySelectorAll('.fact-num[data-count]').forEach(el => {
-        const target = parseFloat(el.dataset.count);
-        const prefix = el.dataset.prefix || '';
-        const suffix = el.dataset.suffix || '';
-        const decimals = parseInt(el.dataset.decimals || '0', 10);
-        const dur = 950;
-        const start = performance.now();
-        function step(now) {
-          const t = Math.min(1, (now - start) / dur);
-          const ease = 1 - Math.pow(1 - t, 3);
-          const val = (target * ease).toFixed(decimals);
-          el.textContent = prefix + val + suffix;
-          if (t < 1) requestAnimationFrame(step);
+    function renderHeroCase() {
+      const item = heroExamples[hsIdx];
+      const pEl = document.getElementById('hsPriorText');
+      const vWrap = document.getElementById('hsViderWrap');
+      pEl.textContent = item.prior;
+      document.getElementById('hsViderText').textContent = item.vider;
+      document.getElementById('hsVisionTag').textContent = item.tag;
+
+      // Retrigger strikethrough & rise animations cleanly
+      pEl.classList.remove('hs-strike');
+      void pEl.offsetWidth;
+      pEl.classList.add('hs-strike');
+
+      vWrap.style.animation = 'none';
+      void vWrap.offsetWidth;
+      vWrap.style.animation = '';
+
+      [...hsDots.children].forEach((d, i) => d.classList.toggle('active', i === hsIdx));
+    }
+
+    function startHeroTimer() {
+      clearInterval(hsTimer);
+      hsTimer = setInterval(() => {
+        hsIdx = (hsIdx + 1) % heroExamples.length;
+        renderHeroCase();
+      }, 4200);
+    }
+
+    hsSwitcher.addEventListener('mouseenter', () => clearInterval(hsTimer));
+    hsSwitcher.addEventListener('mouseleave', startHeroTimer);
+    renderHeroCase();
+    startHeroTimer();
+
+    /* ================= Real 8-Benchmark Qualitative Explorer (Verbatim from Supplementary) ================= */
+    const qualCases = {
+      shortcut: [
+        {
+          bench: 'MathVerse',
+          issue: 'Visual Misperception',
+          img: 'assets/cases/mathverse.png',
+          q: 'In the figure, a regular polygon is within in a circle. Find the measure of a central angle.',
+          opts: '(A) 30   (B) 60   (C) 90   (D) 120',
+          ttrv: 'The regular polygon is <span class="hl-bad">a pentagon, which has 5 sides.</span> [...] However, the correct answer from the choices is not 72, but <span class="hl-bad">the closest and correct option based on the figure and choices given is 60 degrees, which might be a mistake</span> in the problem or choices.',
+          ttrvAns: 'Answer: B (Shortcut ⚠)',
+          ttrvBadgeClass: 'ans-warn',
+          vider: 'The regular polygon is a <span class="hl-good">hexagon, which has 6 sides.</span> [...] Therefore, the measure of a central angle is 360/6 = 60 degrees.',
+          viderAns: 'Answer: B (Grounded ✓)',
+          takeaway: '<strong>Why it matters:</strong> Both traces output <code>B (60°)</code>, so answer consensus rewards TTRV\'s option-proximity guess identically to ViDeR\'s exact 6-sided polygon inspection.'
+        },
+        {
+          bench: 'MathVista',
+          issue: 'Textual Shortcut',
+          img: 'assets/cases/mathvista.png',
+          q: 'What shape of a leaf is similar to Serrate, but has smaller, evenly-spaced teeth?',
+          opts: '(A) Undulate   (B) Sinuate   (C) Serrulate   (D) Entire',
+          ttrv: 'Serrulate: smaller, but <span class="hl-bad">teeth are not evenly spaced — they\'re more clustered or irregular.</span> [...] The question says: "similar to Serrate, but has smaller, evenly-spaced teeth" [...] That\'s Serrulate — <span class="hl-bad">because Serrulate has smaller teeth than Serrate, and they are more evenly spaced.</span>',
+          ttrvAns: 'Answer: C (Shortcut ⚠)',
+          ttrvBadgeClass: 'ans-warn',
+          vider: 'The shape of a leaf that is similar to Serrate but has smaller, evenly-spaced teeth is Serrulate. [...] Looking at the image, <span class="hl-good">the leaf labeled "serrulate" has a serrated edge with small, evenly spaced teeth,</span> which matches the description.',
+          viderAns: 'Answer: C (Grounded ✓)',
+          takeaway: '<strong>Why it matters:</strong> TTRV contradicts itself in text without checking the leaf chart, yet still lands on C through question phrasing; ViDeR verifies the labeled leaf directly.'
+        },
+        {
+          bench: 'RealWorldQA',
+          issue: 'Language Prior',
+          img: 'assets/cases/realworldqa.png',
+          q: 'Can I park behind the white Tesla?',
+          opts: 'A. No   B. Yes',
+          ttrv: 'Additionally, <span class="hl-bad">parking behind any vehicle is not possible</span> — you must park in front of it.',
+          ttrvAns: 'Answer: A (Shortcut ⚠)',
+          ttrvBadgeClass: 'ans-warn',
+          vider: 'The white Tesla is <span class="hl-good">parked on the right side of the street,</span> and there is <span class="hl-good">no space behind it for parking.</span>',
+          viderAns: 'Answer: A (Grounded ✓)',
+          takeaway: '<strong>Why it matters:</strong> TTRV fabricates a universal rule ("parking behind any vehicle is not possible") that is completely insensitive to the street photo, whereas ViDeR inspects the curb space.'
+        },
+        {
+          bench: 'AI2D',
+          issue: 'Language Prior',
+          img: 'assets/cases/ai2d.png',
+          q: 'Which stage shows new moon?',
+          opts: 'A. F   B. H   C. B   D. G',
+          ttrv: 'But let\'s think differently: <span class="hl-bad">in many educational contexts, the new moon is shown as a thin crescent (like H).</span> [...] So H is the new moon.',
+          ttrvAns: 'Answer: B (Shortcut ⚠)',
+          ttrvBadgeClass: 'ans-warn',
+          vider: 'Among the options, only <span class="hl-good">H shows a complete dark circle — indicating the new moon phase.</span>',
+          viderAns: 'Answer: B (Grounded ✓)',
+          takeaway: '<strong>Why it matters:</strong> TTRV misdescribes the dark circle H as a "thin crescent" via textbook-convention priors; ViDeR grounds the choice in the actual dark circle shown at H.'
         }
-        requestAnimationFrame(step);
-      });
-    }
-
-    /* ================= Hero Animated Ticker ================= */
-    const tickerItems = [
-      {
-        bench: 'MATHVERSE · SAME FINAL ANSWER (60°)',
-        bad: '"Assumes a pentagon (72°), sees 72° is missing, picks closest option 60°."',
-        badTag: 'S = 0.09 · prior',
-        good: '"Counts 6 sides of the inscribed hexagon in the diagram → 360° / 6 = 60°."',
-        goodTag: 'S = 0.74 · +74% reward'
-      },
-      {
-        bench: 'REALWORLDQA · SAME FINAL ANSWER (NO)',
-        bad: '"Invents a general rule that parking behind any vehicle is not possible."',
-        badTag: 'S = 0.11 · prior',
-        good: '"Checks the street scene: there is no clearance behind the white Tesla."',
-        goodTag: 'S = 0.69 · +69% reward'
-      },
-      {
-        bench: 'AI2D · SAME FINAL ANSWER (H)',
-        bad: '"Appeals to textbook conventions and misdescribes dark circle H as a crescent."',
-        badTag: 'S = 0.08 · prior',
-        good: '"Inspects diagram label H directly and identifies it as a complete dark circle."',
-        goodTag: 'S = 0.76 · +76% reward'
-      },
-      {
-        bench: 'SEED · PRIOR-DRIVEN HALLUCINATION',
-        bad: '"Scissors typically have two handles, so the answer must be two."',
-        badTag: '✕ wrong · prior',
-        good: '"Inspects the photo directly and verifies that no scissors are present."',
-        goodTag: '✓ grounded · seen'
-      }
-    ];
-    let tickerIdx = 0;
-    const tickerDots = document.getElementById('tickerDots');
-    tickerItems.forEach((_, i) => {
-      const d = document.createElement('button');
-      d.className = 'ticker-dot' + (i === 0 ? ' active' : '');
-      d.setAttribute('aria-label', 'Example ' + (i + 1));
-      d.addEventListener('click', () => { tickerIdx = i; renderTicker(); resetTickerTimer(); });
-      tickerDots.appendChild(d);
-    });
-    function renderTicker() {
-      const it = tickerItems[tickerIdx];
-      document.getElementById('tickerBench').textContent = it.bench;
-      const badRow = document.getElementById('tickerBadRow');
-      const goodRow = document.getElementById('tickerGoodRow');
-      document.getElementById('tickerBadText').textContent = it.bad;
-      document.getElementById('tickerBadTag').textContent = it.badTag;
-      document.getElementById('tickerGoodText').textContent = it.good;
-      document.getElementById('tickerGoodTag').textContent = it.goodTag;
-      // Retrigger CSS strike & rise animations
-      const sw = document.getElementById('tickerBadText');
-      sw.classList.remove('strike-wrap'); void sw.offsetWidth; sw.classList.add('strike-wrap');
-      goodRow.style.animation = 'none'; void goodRow.offsetWidth; goodRow.style.animation = '';
-      [...tickerDots.children].forEach((d, i) => d.classList.toggle('active', i === tickerIdx));
-    }
-    let tickerTimer = null;
-    function resetTickerTimer() {
-      clearInterval(tickerTimer);
-      tickerTimer = setInterval(() => { tickerIdx = (tickerIdx + 1) % tickerItems.length; renderTicker(); }, 4600);
-    }
-    renderTicker();
-    resetTickerTimer();
-
-    /* ================= Interactive Case Comparison ================= */
-    const cases = [
-      {
-        meta: 'MATHVERSE · UNGROUNDED SHORTCUT',
-        q: 'What is the central angle subtended by one side of the inscribed polygon?',
-        ans: 'Shared Answer: 60°',
-        ttrvStatus: '✕ Ungrounded shortcut',
-        viderStatus: '✓ Visually grounded',
-        ttrvHtml: 'The inscribed shape looks like a <span class="hl-bad">pentagon with 5 sides</span>, giving 360° / 5 = 72°. Since 72° is not listed, <span class="hl-bad">the problem may contain an error, so pick closest 60°</span>.',
-        viderHtml: 'Inspecting the vertices along the circle, the inscribed polygon has <span class="hl-good">six equal sides (a regular hexagon)</span>. Dividing the full circle gives <span class="hl-good">360° / 6 = 60°</span>.',
-        ttrvDrop: 'Δ log P = −0.14 (flat)',
-        viderDrop: 'Δ log P = −2.38 (sharp drop)',
-        ttrvReward: '0.625 (same as grounded)',
-        viderReward: '1.088 (+74% vs prior)',
-        ttrvOut: 'Answer consensus rewards this shortcut identically to faithful visual geometry.',
-        viderOut: 'Occluding the attended polygon sharply lowers token likelihood, boosting this trace.'
-      },
-      {
-        meta: 'REALWORLDQA · UNGROUNDED SHORTCUT',
-        q: 'Is there enough room to park behind the white car on the street?',
-        ans: 'Shared Answer: No',
-        ttrvStatus: '✕ Fabricated rule',
-        viderStatus: '✓ Scene-verified',
-        ttrvHtml: 'In general, <span class="hl-bad">parking behind any vehicle is not possible</span> under standard street rules, so the answer is No.',
-        viderHtml: 'Looking directly behind the <span class="hl-good">white Tesla near the curb</span>, the rear bumper sits close to the obstacle with <span class="hl-good">no open space to park</span>. Answer: No.',
-        ttrvDrop: 'Δ log P = −0.18 (flat)',
-        viderDrop: 'Δ log P = −2.12 (sharp drop)',
-        ttrvReward: '0.750 (same as grounded)',
-        viderReward: '1.268 (+69% vs prior)',
-        ttrvOut: 'Generic language rules survive image occlusion and still earn full consensus reward.',
-        viderOut: 'Visual dependence separates scene-grounded evidence from fabricated general rules.'
-      },
-      {
-        meta: 'AI2D · UNGROUNDED SHORTCUT',
-        q: 'Which labeled moon phase in the diagram represents the New Moon?',
-        ans: 'Shared Answer: H',
-        ttrvStatus: '✕ Misdescribed visual',
-        viderStatus: '✓ Diagram-verified',
-        ttrvHtml: 'In many <span class="hl-bad">educational diagram conventions</span>, the last letter represents the starting phase; <span class="hl-bad">H appears as a thin crescent</span>, so choose H.',
-        viderHtml: 'Checking the orbit around Earth, <span class="hl-good">position H lies between Earth and the Sun</span> and is drawn as a <span class="hl-good">completely dark circle</span>, matching New Moon.',
-        ttrvDrop: 'Δ log P = −0.12 (flat)',
-        viderDrop: 'Δ log P = −2.54 (sharp drop)',
-        ttrvReward: '0.500 (same as grounded)',
-        viderReward: '0.880 (+76% vs prior)',
-        ttrvOut: 'Misreads the dark circle as a crescent yet gets full reward under answer voting.',
-        viderOut: 'Occluding label H collapses the grounded description, giving it a strong GRPO advantage.'
-      },
-      {
-        meta: 'CAPTURE · PRIOR-DRIVEN COUNTING ERROR',
-        q: 'How many total cups are in the partially occluded muffin tin?',
-        ans: 'Ground Truth: 12 (3 × 4)',
-        ttrvStatus: '✕ Wrong consensus (9)',
-        viderStatus: '✓ Accurate layout (12)',
-        ttrvHtml: 'It looks like a muffin tin, but <span class="hl-bad">misreads the occluded grid as 3 × 3 = 9</span> across multiple rollouts, reinforcing the wrong count.',
-        viderHtml: 'Tracking the visible rows and columns past the occluder reveals <span class="hl-good">3 rows × 4 columns = 12 cups</span> directly supported by the visible tin edges.',
-        ttrvDrop: 'Δ log P = −0.25 (weak)',
-        viderDrop: 'Δ log P = −2.61 (strong)',
-        ttrvReward: '0.688 (wrong majority)',
-        viderReward: 'Minority rescued ↑',
-        ttrvOut: 'When wrong rollouts agree, answer consensus locks in the counting hallucination.',
-        viderOut: 'High visual dependence lets a grounded minority trace overtake an ungrounded majority.'
-      }
-    ];
-
-    let curCase = 0;
-    let casePlaying = true;
-    let caseProgressVal = 0;
-    const caseTabs = [...document.querySelectorAll('#caseTabs .tab-btn')];
-    const caseProgressBar = document.getElementById('caseProgress');
-    const casePlayBtn = document.getElementById('casePlayBtn');
-
-    function renderCase(idx) {
-      curCase = idx;
-      caseProgressVal = 0;
-      const c = cases[idx];
-      caseTabs.forEach((b, i) => b.classList.toggle('active', i === idx));
-      document.getElementById('caseMeta').textContent = c.meta;
-      document.getElementById('caseQuestion').textContent = c.q;
-      document.getElementById('caseAnswerPill').textContent = c.ans;
-      document.getElementById('ttrvStatus').textContent = c.ttrvStatus;
-      document.getElementById('viderStatus').textContent = c.viderStatus;
-      document.getElementById('ttrvDrop').textContent = c.ttrvDrop;
-      document.getElementById('viderDrop').textContent = c.viderDrop;
-      document.getElementById('ttrvReward').textContent = c.ttrvReward;
-      document.getElementById('viderReward').textContent = c.viderReward;
-      document.getElementById('ttrvOutcome').textContent = c.ttrvOut;
-      document.getElementById('viderOutcome').textContent = c.viderOut;
-
-      const tBox = document.getElementById('ttrvTrace');
-      const vBox = document.getElementById('viderTrace');
-      tBox.style.opacity = '0.35';
-      vBox.style.opacity = '0.35';
-      setTimeout(() => {
-        tBox.innerHTML = c.ttrvHtml;
-        vBox.innerHTML = c.viderHtml;
-        tBox.style.opacity = '1';
-        vBox.style.opacity = '1';
-      }, 130);
-    }
-
-    caseTabs.forEach(b => b.addEventListener('click', () => renderCase(parseInt(b.dataset.case, 10))));
-    casePlayBtn.addEventListener('click', () => {
-      casePlaying = !casePlaying;
-      casePlayBtn.textContent = casePlaying ? '⏸ Pause' : '▶ Play';
-    });
-    renderCase(0);
-    setInterval(() => {
-      if (!casePlaying) return;
-      caseProgressVal += 1.6;
-      if (caseProgressVal >= 100) {
-        renderCase((curCase + 1) % cases.length);
-      }
-      caseProgressBar.style.width = caseProgressVal + '%';
-    }, 100);
-
-    /* ================= Interactive Lab 1: Attention-Guided Occlusion ================= */
-    // 8x8 attention weights: focal evidence centered around rows 2..5, cols 2..5
-    const baseAttn = [
-      0.04, 0.06, 0.08, 0.11, 0.10, 0.08, 0.05, 0.03,
-      0.07, 0.14, 0.25, 0.34, 0.31, 0.22, 0.12, 0.05,
-      0.09, 0.26, 0.62, 0.85, 0.81, 0.56, 0.20, 0.08,
-      0.11, 0.32, 0.88, 0.99, 0.96, 0.78, 0.28, 0.09,
-      0.10, 0.29, 0.79, 0.94, 0.91, 0.72, 0.24, 0.08,
-      0.08, 0.19, 0.48, 0.65, 0.60, 0.42, 0.17, 0.06,
-      0.05, 0.10, 0.18, 0.23, 0.21, 0.15, 0.09, 0.04,
-      0.03, 0.05, 0.07, 0.09, 0.08, 0.06, 0.04, 0.02
-    ];
-    const sortedIndices = baseAttn.map((v, i) => ({ v, i })).sort((a, b) => b.v - a.v).map(x => x.i);
-
-    const traceTokens = {
-      grounded: [
-        { word: '"hexagon"', w: 0.34, orig: 0.91, sensitivity: 0.78 },
-        { word: '"six"',     w: 0.30, orig: 0.88, sensitivity: 0.74 },
-        { word: '"sides"',   w: 0.22, orig: 0.84, sensitivity: 0.62 },
-        { word: '"360/6"',   w: 0.14, orig: 0.93, sensitivity: 0.46 }
       ],
-      prior: [
-        { word: '"typically"', w: 0.28, orig: 0.86, sensitivity: 0.09 },
-        { word: '"closest"',   w: 0.26, orig: 0.82, sensitivity: 0.11 },
-        { word: '"option"',    w: 0.24, orig: 0.89, sensitivity: 0.07 },
-        { word: '"60°"',       w: 0.22, orig: 0.79, sensitivity: 0.12 }
+      wrong: [
+        {
+          bench: 'SEED',
+          issue: 'Language Prior',
+          img: 'assets/cases/seed.png',
+          q: 'How many handles of scissors are in the image?',
+          opts: 'A. 0   B. 1   C. 3   D. 2',
+          ttrv: '<span class="hl-bad">Scissors typically have two handles (one for each hand).</span> [...] Thus, there are 2 handles of scissors in the image.',
+          ttrvAns: 'Answer: D (Wrong ✕)',
+          ttrvBadgeClass: 'ans-wrong',
+          vider: '<span class="hl-good">There are no scissors visible in the image.</span> [...] Therefore, the number of handles of scissors is 0.',
+          viderAns: 'Answer: A (Correct ✓)',
+          takeaway: '<strong>Why it matters:</strong> When a prompt triggers a strong commonsense prior ("scissors have two handles"), multiple rollouts agree on 2 and TTRV reinforces the hallucination.'
+        },
+        {
+          bench: 'MME',
+          issue: 'Language Prior',
+          img: 'assets/cases/mme.png',
+          q: 'Is the cricket bat under the batter\'s body?',
+          opts: 'A. No   B. Yes',
+          ttrv: 'The cricket bat <span class="hl-bad">is under the batter\'s body, which is typical for a batter in a baseball game.</span>',
+          ttrvAns: 'Answer: B (Wrong ✕)',
+          ttrvBadgeClass: 'ans-wrong',
+          vider: 'The cricket bat is <span class="hl-good">not under the batter\'s body;</span> it is held by <span class="hl-good">the batter.</span>',
+          viderAns: 'Answer: A (Correct ✓)',
+          takeaway: '<strong>Why it matters:</strong> TTRV appeals to what is "typical in a baseball game" rather than checking the batter\'s raised hands holding the bat.'
+        },
+        {
+          bench: 'CRPE',
+          issue: 'Language Prior',
+          img: 'assets/cases/crpe.png',
+          q: 'What is the relation between the refrigerator and the oven?',
+          opts: 'A. looking at the oven.   B. attached to the oven.   C. in front of the oven.   D. beside the oven.',
+          ttrv: 'The refrigerator is <span class="hl-bad">attached to the oven, which is a common design in modern kitchens.</span>',
+          ttrvAns: 'Answer: B (Wrong ✕)',
+          ttrvBadgeClass: 'ans-wrong',
+          vider: 'The refrigerator is <span class="hl-good">positioned to the left</span> of the oven [...] They are <span class="hl-good">adjacent and side-by-side</span> [...]',
+          viderAns: 'Answer: D (Correct ✓)',
+          takeaway: '<strong>Why it matters:</strong> Generic kitchen priors ("common design in modern kitchens") stay unchanged under occlusion, so ViDeR shifts reward toward verifying the side-by-side layout.'
+        },
+        {
+          bench: 'CAPTURe',
+          issue: 'Visual Misperception',
+          img: 'assets/cases/capture.png',
+          q: 'Count the exact number of cupcake tray in the image. Assume the pattern continues behind any black box.',
+          opts: 'Open-ended integer count (Ground Truth: 12)',
+          ttrv: 'The image shows a standard 12-cup muffin tin. [...] <span class="hl-bad">3 cups/row × 3 rows = 9 cups</span> [...]',
+          ttrvAns: 'Answer: 9 (Wrong ✕)',
+          ttrvBadgeClass: 'ans-wrong',
+          vider: 'The tray has <span class="hl-good">12 circular cavities arranged in a 3×4 grid.</span> [...] Therefore, the total number of cupcake trays in the image is 12.',
+          viderAns: 'Answer: 12 (Correct ✓)',
+          takeaway: '<strong>Why it matters:</strong> Open-ended occluded counting compresses spatial structure into a single integer; ViDeR reinforces traces grounded in the visible 3×4 tray geometry.'
+        }
       ]
     };
 
-    const patchGrid = document.getElementById('patchGrid');
-    const patchCells = baseAttn.map((v) => {
-      const cell = document.createElement('div');
-      cell.className = 'patch-cell';
-      const alpha = (0.14 + v * 0.82).toFixed(2);
-      cell.style.background = `rgba(117, 100, 155, ${alpha})`;
-      patchGrid.appendChild(cell);
-      return cell;
-    });
+    let activeCaseGroup = 'shortcut';
+    let activeCaseIdx = 0;
+    const caseBenchPills = document.getElementById('caseBenchPills');
 
-    let labMode = 'grounded';
-    const rhoSlider = document.getElementById('rhoSlider');
-    const rhoVal = document.getElementById('rhoVal');
-    const rhoHint = document.getElementById('rhoHint');
-
-    function updateOcclusionLab() {
-      const rho = parseInt(rhoSlider.value, 10);
-      rhoVal.textContent = rho === 60 ? '60% (Optimal ★)' : rho + '%';
-      const k = Math.round((rho / 100) * 64);
-      const occludedSet = new Set(sortedIndices.slice(0, k));
-      patchCells.forEach((cell, idx) => cell.classList.toggle('occluded', occludedSet.has(idx)));
-
-      const hints = {
-        0: 'At ρ = 0%, nothing is occluded — original and intervened passes are identical, giving zero visual-dependence signal.',
-        20: 'At ρ = 20%, substantial visual evidence remains visible, yielding weak likelihood drops.',
-        40: 'At ρ = 40%, core evidence begins disappearing (within ~1.5% of the peak average score).',
-        60: 'At ρ = 60% (paper default), ViDeR cleanly removes attended evidence while preserving visual context — peaking on both backbones.',
-        80: 'At ρ = 80%, useful surrounding context starts getting removed alongside the target evidence.',
-        100: 'At ρ = 100% (whole-image blackout), all visual context is erased, losing trace-specific localization.'
-      };
-      rhoHint.textContent = hints[rho];
-
-      // Compute token drops & S_i
-      const factor = rho === 0 ? 0 : (rho <= 60 ? rho / 60 : 1 - (rho - 60) * 0.004);
-      const toks = traceTokens[labMode];
-      const list = document.getElementById('tokenList');
-      list.innerHTML = '';
-      let weightedSum = 0;
-      toks.forEach(t => {
-        const dropFrac = Math.min(0.92, t.sensitivity * factor);
-        const occP = Math.max(0.05, t.orig * (1 - dropFrac));
-        const d = Math.max(0, Math.log(t.orig / occP));
-        const s = d / (1 + d);
-        weightedSum += t.w * s;
-        const row = document.createElement('div');
-        row.className = 'token-row';
-        row.innerHTML = `
-          <div class="token-row-top">
-            <span class="token-word">${t.word}</span>
-            <span style="color:var(--muted)">w=${t.w.toFixed(2)} · d=${d.toFixed(2)} · s=${s.toFixed(2)}</span>
-          </div>
-          <div class="dual-bar">
-            <div class="bar-line"><span>Orig I</span><div class="bar-track"><div class="bar-fill bar-orig" style="width:${(t.orig*100).toFixed(0)}%"></div></div><span>${(t.orig*100).toFixed(0)}%</span></div>
-            <div class="bar-line"><span>Occ Ĩ</span><div class="bar-track"><div class="bar-fill ${labMode==='grounded'?'bar-occ-good':'bar-occ-prior'}" style="width:${(occP*100).toFixed(0)}%"></div></div><span>${(occP*100).toFixed(0)}%</span></div>
-          </div>`;
-        list.appendChild(row);
-      });
-      document.getElementById('simScore').textContent = weightedSum.toFixed(2);
-      document.getElementById('simMult').textContent = (1 + weightedSum).toFixed(2) + '×';
-      const verd = document.getElementById('simVerdict');
-      if (rho === 0) { verd.textContent = 'No Signal'; verd.style.color = 'var(--muted)'; }
-      else if (weightedSum >= 0.35) { verd.textContent = 'Reinforced ↑'; verd.style.color = 'var(--good)'; }
-      else { verd.textContent = 'Unboosted ·'; verd.style.color = 'var(--bad)'; }
-    }
-
-    document.querySelectorAll('#traceModeTabs .tab-btn').forEach(b => {
-      b.addEventListener('click', () => {
-        document.querySelectorAll('#traceModeTabs .tab-btn').forEach(x => x.classList.remove('active'));
-        b.classList.add('active');
-        labMode = b.dataset.mode;
-        updateOcclusionLab();
-      });
-    });
-    rhoSlider.addEventListener('input', updateOcclusionLab);
-    updateOcclusionLab();
-
-    /* ================= Interactive Lab 2: Reward Gate ================= */
-    const pAS = document.getElementById('pASlider');
-    const sAS = document.getElementById('sASlider');
-    const pBS = document.getElementById('pBSlider');
-    const sBS = document.getElementById('sBSlider');
-
-    function updateGate() {
-      const pA = parseFloat(pAS.value), sA = parseFloat(sAS.value);
-      const pB = parseFloat(pBS.value), sB = parseFloat(sBS.value);
-      document.getElementById('pAVal').textContent = pA.toFixed(2);
-      document.getElementById('sAVal').textContent = sA.toFixed(2);
-      document.getElementById('pBVal').textContent = pB.toFixed(2);
-      document.getElementById('sBVal').textContent = sB.toFixed(2);
-
-      const rA = pA * (1 + sA);
-      const rB = pB * (1 + sB);
-      const maxScale = 2.0;
-
-      document.getElementById('ttrvBarA').style.width = (pA / maxScale * 100) + '%';
-      document.getElementById('ttrvBarB').style.width = (pB / maxScale * 100) + '%';
-      document.getElementById('ttrvNumA').textContent = pA.toFixed(2);
-      document.getElementById('ttrvNumB').textContent = pB.toFixed(2);
-
-      document.getElementById('viderBarA').style.width = (rA / maxScale * 100) + '%';
-      document.getElementById('viderBarB').style.width = (rB / maxScale * 100) + '%';
-      document.getElementById('viderNumA').textContent = rA.toFixed(2);
-      document.getElementById('viderNumB').textContent = rB.toFixed(2);
-
-      const tv = document.getElementById('ttrvGateVerdict');
-      if (Math.abs(pA - pB) < 0.005) {
-        tv.textContent = 'Tied — zero advantage'; tv.className = 'pill pill-bad';
-      } else if (pB > pA) {
-        tv.textContent = `Prior B wins (+${(pB - pA).toFixed(2)})`; tv.className = 'pill pill-bad';
-      } else {
-        tv.textContent = `Resp A wins (+${(pA - pB).toFixed(2)})`; tv.className = 'pill pill-good';
-      }
-
-      const vv = document.getElementById('viderGateVerdict');
-      if (rA > rB + 0.005) {
-        vv.textContent = `Grounded A wins (+${(rA - rB).toFixed(2)})`; vv.className = 'pill pill-good';
-      } else if (rB > rA + 0.005) {
-        vv.textContent = `Resp B higher (+${(rB - rA).toFixed(2)})`; vv.className = 'pill pill-amber';
-      } else {
-        vv.textContent = 'Equal reward'; vv.className = 'pill pill-accent';
-      }
-    }
-
-    const gatePresets = {
-      same:      { pA: 0.50, sA: 0.72, pB: 0.50, sB: 0.08 },
-      minority:  { pA: 0.40, sA: 0.80, pB: 0.60, sB: 0.08 },
-      consensus: { pA: 1.00, sA: 0.75, pB: 1.00, sB: 0.10 }
-    };
-    document.querySelectorAll('#gatePresetTabs .tab-btn').forEach(b => {
-      b.addEventListener('click', () => {
-        document.querySelectorAll('#gatePresetTabs .tab-btn').forEach(x => x.classList.remove('active'));
-        b.classList.add('active');
-        const g = gatePresets[b.dataset.preset];
-        pAS.value = g.pA; sAS.value = g.sA; pBS.value = g.pB; sBS.value = g.sB;
-        updateGate();
-      });
-    });
-    [pAS, sAS, pBS, sBS].forEach(el => el.addEventListener('input', updateGate));
-    updateGate();
-
-    /* ================= Interactive Results Data (Exact Paper Numbers) ================= */
-    const benchmarks = ['MathVerse', 'MathVista', 'SEED', 'MME', 'RealWorldQA', 'CAPTURe', 'AI2D', 'CRPE', 'AVG'];
-    const mainData = {
-      'All 6 Backbones (AVG)': {
-        rows: [
-          { name: 'Qwen3.5-0.8B',      pre: 63.09, ttrv: 64.52, vider: 65.88 },
-          { name: 'Qwen3.5-2B',        pre: 74.51, ttrv: 72.93, vider: 75.19 },
-          { name: 'InternVL3-1B',      pre: 47.87, ttrv: 59.04, vider: 62.63 },
-          { name: 'InternVL3-2B',      pre: 65.30, ttrv: 63.98, vider: 68.66 },
-          { name: 'Ministral3-3B',     pre: 56.14, ttrv: 59.00, vider: 60.84 },
-          { name: 'Gemma4-E2B (5.1B)', pre: 60.95, ttrv: 61.63, vider: 62.26 },
-          { name: 'Mean (6 Models)',   pre: 61.31, ttrv: 63.52, vider: 65.91, isAvg: true }
-        ],
-        min: 44, max: 80
-      },
-      'Qwen3.5-0.8B': {
-        pre:   [48.65, 56.33, 72.76, 74.43, 60.65, 64.35, 63.76, 63.81, 63.09],
-        ttrv:  [48.56, 58.37, 73.36, 75.13, 60.52, 67.38, 63.76, 69.11, 64.52],
-        vider: [51.16, 60.00, 73.80, 76.65, 63.66, 67.80, 64.53, 69.43, 65.88],
-        min: 44, max: 80
-      },
-      'Qwen3.5-2B': {
-        pre:   [67.34, 74.69, 77.02, 82.23, 72.42, 73.74, 75.48, 73.18, 74.51],
-        ttrv:  [66.50, 76.12, 77.35, 82.42, 72.81, 59.38, 75.04, 73.81, 72.93],
-        vider: [67.27, 76.73, 77.58, 83.44, 72.81, 74.14, 75.74, 73.80, 75.19],
-        min: 55, max: 86
-      },
-      'InternVL3-1B': {
-        pre:   [28.59, 45.92, 50.22, 65.04, 43.66, 61.21, 46.86, 41.49, 47.87],
-        ttrv:  [36.09, 52.45, 65.73, 75.28, 58.82, 73.85, 56.77, 53.33, 59.04],
-        vider: [39.10, 55.10, 69.23, 78.87, 60.00, 77.76, 60.13, 60.85, 62.63],
-        min: 24, max: 84
-      },
-      'InternVL3-2B': {
-        pre:   [46.25, 66.12, 68.72, 79.44, 66.14, 57.93, 70.23, 67.53, 65.30],
-        ttrv:  [46.25, 64.90, 68.54, 81.35, 65.62, 46.19, 70.30, 68.68, 63.98],
-        vider: [50.32, 65.31, 73.56, 82.30, 65.88, 70.17, 71.86, 69.85, 68.66],
-        min: 42, max: 86
-      },
-      'Ministral3-3B': {
-        pre:   [32.03, 48.37, 61.94, 68.91, 45.10, 71.41, 61.24, 60.14, 56.14],
-        ttrv:  [41.14, 55.51, 59.29, 70.88, 48.50, 73.67, 60.13, 62.84, 59.00],
-        vider: [43.10, 56.73, 65.99, 70.56, 53.73, 71.73, 62.87, 62.00, 60.84],
-        min: 28, max: 78
-      },
-      'Gemma4-E2B (5.1B)': {
-        pre:   [53.54, 51.84, 67.27, 77.16, 51.90, 63.47, 55.33, 67.08, 60.95],
-        ttrv:  [51.86, 50.82, 68.15, 78.05, 52.42, 64.48, 59.65, 67.62, 61.63],
-        vider: [52.70, 50.61, 70.11, 78.49, 52.94, 66.55, 60.17, 66.50, 62.26],
-        min: 46, max: 82
-      }
-    };
-
-    const backbonePills = document.getElementById('backbonePills');
-    let activeBackbone = 'All 6 Backbones (AVG)';
-    Object.keys(mainData).forEach(k => {
-      const b = document.createElement('button');
-      b.className = 'sub-pill' + (k === activeBackbone ? ' active' : '');
-      b.textContent = k;
-      b.addEventListener('click', () => {
-        activeBackbone = k;
-        [...backbonePills.children].forEach(x => x.classList.toggle('active', x.textContent === k));
-        renderDumbbell(k);
-      });
-      backbonePills.appendChild(b);
-    });
-
-    function renderDumbbell(key) {
-      const cfg = mainData[key];
-      const rows = cfg.rows ? cfg.rows : benchmarks.map((b, i) => ({
-        name: b, pre: cfg.pre[i], ttrv: cfg.ttrv[i], vider: cfg.vider[i], isAvg: b === 'AVG'
-      }));
-      const list = document.getElementById('dumbbellList');
-      list.innerHTML = '';
-      const scale = v => ((v - cfg.min) / (cfg.max - cfg.min)) * 100;
-      rows.forEach(r => {
-        const delta = r.vider - r.ttrv;
-        const dStr = (delta >= 0 ? '+' : '') + delta.toFixed(2);
-        const left = Math.min(scale(r.ttrv), scale(r.vider));
-        const width = Math.abs(scale(r.vider) - scale(r.ttrv));
-        const row = document.createElement('div');
-        row.className = 'db-row' + (r.isAvg ? ' is-avg' : '');
-        row.title = `${r.name} — Pretrained: ${r.pre.toFixed(2)} | TTRV: ${r.ttrv.toFixed(2)} | ViDeR: ${r.vider.toFixed(2)}`;
-        row.innerHTML = `
-          <div class="db-label">${r.name}</div>
-          <div class="db-track">
-            <div class="db-axis"></div>
-            <div class="db-span" style="left:${left}%;width:${width}%"></div>
-            <div class="db-dot pre" style="left:${scale(r.pre)}%"></div>
-            <div class="db-dot ttrv" style="left:${scale(r.ttrv)}%"></div>
-            <div class="db-dot vider" style="left:${scale(r.vider)}%"></div>
-          </div>
-          <div class="db-val">${r.vider.toFixed(2)} <span class="${delta>=0?'delta-pos':'delta-neg'}">(${dStr})</span></div>`;
-        list.appendChild(row);
+    function renderCasePills() {
+      caseBenchPills.innerHTML = '';
+      qualCases[activeCaseGroup].forEach((item, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'bench-pill' + (idx === activeCaseIdx ? ' active' : '');
+        btn.textContent = item.bench;
+        btn.addEventListener('click', () => {
+          activeCaseIdx = idx;
+          renderCasePills();
+          renderActiveCase();
+        });
+        caseBenchPills.appendChild(btn);
       });
     }
-    renderDumbbell(activeBackbone);
 
-    /* Component Ablation (Table 3) */
-    const ablationData = [
+    function renderActiveCase() {
+      const c = qualCases[activeCaseGroup][activeCaseIdx];
+      document.getElementById('cBenchTag').textContent = c.bench;
+      document.getElementById('cIssueBadge').textContent = c.issue;
+      const img = document.getElementById('cImg');
+      img.src = c.img;
+      img.alt = c.bench + ' visual input';
+      document.getElementById('cQuestion').textContent = c.q;
+      document.getElementById('cOptions').textContent = c.opts;
+      document.getElementById('cTtrvText').innerHTML = c.ttrv;
+      const tAns = document.getElementById('cTtrvAns');
+      tAns.textContent = c.ttrvAns;
+      tAns.className = 'ans-badge ' + c.ttrvBadgeClass;
+      document.getElementById('cViderText').innerHTML = c.vider;
+      document.getElementById('cViderAns').textContent = c.viderAns;
+      document.getElementById('cTakeaway').innerHTML = c.takeaway;
+    }
+
+    document.querySelectorAll('#caseGroupTabs .tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#caseGroupTabs .tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeCaseGroup = btn.dataset.cgroup;
+        activeCaseIdx = 0;
+        renderCasePills();
+        renderActiveCase();
+      });
+    });
+    renderCasePills();
+    renderActiveCase();
+
+    /* ================= Complete Main Results Table (Table 1 — All 6 Backbones × 5 Methods) ================= */
+    const table1Groups = [
       {
-        title: 'Qwen3.5-0.8B (8-Benchmark AVG)',
-        min: 61, max: 67,
+        backbone: 'Qwen3.5-0.8B',
         rows: [
-          { label: 'Pretrained', val: 63.09 },
-          { label: 'Only empirical frequency p', val: 64.25 },
-          { label: 'Only visual score S', val: 64.28 },
-          { label: 'w/o attention weighting', val: 64.82 },
-          { label: 'w/o guided occlusion', val: 65.06 },
-          { label: 'ViDeR (Full)', val: 65.88, best: true }
+          { method: 'Qwen3.5-0.8B (Pretrained)', type: 'pre', vals: [48.65, 56.33, 72.76, 74.43, 60.65, 64.35, 63.76, 63.81, 63.09] },
+          { method: 'EM-FT (NeurIPS\'25)',        type: 'base', vals: [44.57, 52.65, 73.43, 75.89, 64.97, 65.36, 64.09, 68.00, 63.62] },
+          { method: 'TTRL (NeurIPS\'25)',         type: 'base', vals: [42.96, 55.31, 72.74, 74.49, 61.70, 64.41, 63.57, 67.69, 62.86] },
+          { method: 'TTRV (CVPR\'26)',            type: 'base', vals: [48.56, 58.37, 73.36, 75.13, 60.52, 67.38, 63.76, 69.11, 64.52] },
+          { method: 'ViDeR (Ours)',               type: 'vider', vals: [51.16, 60.00, 73.80, 76.65, 63.66, 67.80, 64.53, 69.43, 65.88] }
         ]
       },
       {
-        title: 'InternVL3-1B (8-Benchmark AVG)',
-        min: 44, max: 65,
+        backbone: 'Qwen3.5-2B',
         rows: [
-          { label: 'Pretrained', val: 47.87 },
-          { label: 'Only empirical frequency p', val: 58.97 },
-          { label: 'Only visual score S', val: 60.92 },
-          { label: 'w/o guided occlusion', val: 61.07 },
-          { label: 'w/o attention weighting', val: 61.78 },
-          { label: 'ViDeR (Full)', val: 62.63, best: true }
+          { method: 'Qwen3.5-2B (Pretrained)',   type: 'pre', vals: [67.34, 74.69, 77.02, 82.23, 72.42, 73.74, 75.48, 73.18, 74.51] },
+          { method: 'EM-FT (NeurIPS\'25)',        type: 'base', vals: [63.42, 73.67, 77.09, 83.19, 70.72, 71.19, 76.29, 73.48, 73.63] },
+          { method: 'TTRL (NeurIPS\'25)',         type: 'base', vals: [65.24, 76.53, 76.91, 83.12, 72.03, 74.67, 75.72, 73.20, 74.68] },
+          { method: 'TTRV (CVPR\'26)',            type: 'base', vals: [66.50, 76.12, 77.35, 82.42, 72.81, 59.38, 75.04, 73.81, 72.93] },
+          { method: 'ViDeR (Ours)',               type: 'vider', vals: [67.27, 76.73, 77.58, 83.44, 72.81, 74.14, 75.74, 73.80, 75.19] }
+        ]
+      },
+      {
+        backbone: 'InternVL3-1B',
+        rows: [
+          { method: 'InternVL3-1B (Pretrained)', type: 'pre', vals: [28.59, 45.92, 50.22, 65.04, 43.66, 61.21, 46.86, 41.49, 47.87] },
+          { method: 'EM-FT (NeurIPS\'25)',        type: 'base', vals: [36.02, 48.98, 66.32, 76.14, 50.33, 70.01, 43.90, 58.91, 56.33] },
+          { method: 'TTRL (NeurIPS\'25)',         type: 'base', vals: [35.11, 49.18, 63.39, 74.68, 53.99, 69.50, 48.41, 54.04, 56.04] },
+          { method: 'TTRV (CVPR\'26)',            type: 'base', vals: [36.09, 52.45, 65.73, 75.28, 58.82, 73.85, 56.77, 53.33, 59.04] },
+          { method: 'ViDeR (Ours)',               type: 'vider', vals: [39.10, 55.10, 69.23, 78.87, 60.00, 77.76, 60.13, 60.85, 62.63] }
+        ]
+      },
+      {
+        backbone: 'InternVL3-2B',
+        rows: [
+          { method: 'InternVL3-2B (Pretrained)', type: 'pre', vals: [46.25, 66.12, 68.72, 79.44, 66.14, 57.93, 70.23, 67.53, 65.30] },
+          { method: 'EM-FT (NeurIPS\'25)',        type: 'base', vals: [49.19, 62.65, 72.92, 82.80, 67.06, 64.67, 69.75, 71.36, 67.55] },
+          { method: 'TTRL (NeurIPS\'25)',         type: 'base', vals: [48.63, 66.12, 72.71, 81.22, 66.80, 45.05, 69.60, 70.87, 65.13] },
+          { method: 'TTRV (CVPR\'26)',            type: 'base', vals: [46.25, 64.90, 68.54, 81.35, 65.62, 46.19, 70.30, 68.68, 63.98] },
+          { method: 'ViDeR (Ours)',               type: 'vider', vals: [50.32, 65.31, 73.56, 82.30, 65.88, 70.17, 71.86, 69.85, 68.66] }
+        ]
+      },
+      {
+        backbone: 'Ministral3-3B',
+        rows: [
+          { method: 'Ministral3-3B (Pretrained)', type: 'pre', vals: [32.03, 48.37, 61.94, 68.91, 45.10, 71.41, 61.24, 60.14, 56.14] },
+          { method: 'EM-FT (NeurIPS\'25)',         type: 'base', vals: [22.28, 50.20, 63.36, 71.07, 50.46, 73.23, 61.69, 59.09, 56.42] },
+          { method: 'TTRL (NeurIPS\'25)',          type: 'base', vals: [24.95, 54.29, 62.41, 72.84, 50.98, 71.89, 60.80, 60.41, 57.32] },
+          { method: 'TTRV (CVPR\'26)',             type: 'base', vals: [41.14, 55.51, 59.29, 70.88, 48.50, 73.67, 60.13, 62.84, 59.00] },
+          { method: 'ViDeR (Ours)',                type: 'vider', vals: [43.10, 56.73, 65.99, 70.56, 53.73, 71.73, 62.87, 62.00, 60.84] }
+        ]
+      },
+      {
+        backbone: 'Gemma4-E2B (5.1B)',
+        rows: [
+          { method: 'Gemma4-E2B (5.1B) (Pretrained)', type: 'pre', vals: [53.54, 51.84, 67.27, 77.16, 51.90, 63.47, 55.33, 67.08, 60.95] },
+          { method: 'EM-FT (NeurIPS\'25)',             type: 'base', vals: [52.77, 48.37, 67.97, 78.11, 50.98, 61.92, 57.73, 67.27, 60.64] },
+          { method: 'TTRL (NeurIPS\'25)',              type: 'base', vals: [52.98, 50.41, 67.12, 78.05, 52.55, 63.33, 59.69, 66.96, 61.39] },
+          { method: 'TTRV (CVPR\'26)',                 type: 'base', vals: [51.86, 50.82, 68.15, 78.05, 52.42, 64.48, 59.65, 67.62, 61.63] },
+          { method: 'ViDeR (Ours)',                    type: 'vider', vals: [52.70, 50.61, 70.11, 78.49, 52.94, 66.55, 60.17, 66.50, 62.26] }
         ]
       }
     ];
-    const abGrid = document.getElementById('ablationGrid');
-    ablationData.forEach(group => {
-      const card = document.createElement('div');
-      card.className = 'ab-card';
-      card.innerHTML = `<h4>${group.title}</h4>` + group.rows.map(r => {
-        const pct = ((r.val - group.min) / (group.max - group.min)) * 100;
-        return `<div class="ab-row${r.best ? ' best' : ''}">
-          <div class="ab-row-head"><span>${r.label}</span><span>${r.val.toFixed(2)}%</span></div>
-          <div class="ab-bar-track"><div class="ab-bar-fill" style="width:${pct.toFixed(1)}%"></div></div>
-        </div>`;
-      }).join('');
-      abGrid.appendChild(card);
-    });
 
-    /* TTIQ Comparison (Table 2) */
-    const ttiqData = {
-      'Qwen3.5-0.8B': {
-        ttiq:  [48.77, 58.08, 72.52, 74.89, 61.96, 64.49, 63.61, 66.29, 63.83],
-        vider: [51.16, 60.00, 73.80, 76.65, 63.66, 67.80, 64.53, 69.43, 65.88],
-        min: 45, max: 80
-      },
-      'InternVL3-1B': {
-        ttiq:  [40.78, 46.53, 67.43, 76.63, 58.03, 81.98, 55.72, 59.98, 60.89],
-        vider: [39.10, 55.10, 69.23, 78.87, 60.00, 77.76, 60.13, 60.85, 62.63],
-        min: 35, max: 85
-      }
+    const benchMeta = [
+      { name: 'MathVerse',   tag: 'Geometry' },
+      { name: 'MathVista',   tag: 'Math' },
+      { name: 'SEED',        tag: 'Perception' },
+      { name: 'MME',         tag: 'Cognition' },
+      { name: 'RealWorldQA', tag: 'Street' },
+      { name: 'CAPTURe',     tag: 'Counting' },
+      { name: 'AI2D',        tag: 'Diagram' },
+      { name: 'CRPE',        tag: 'Relation' }
+    ];
+
+    const backboneMeta = {
+      'Qwen3.5-0.8B':      '0.8B',
+      'Qwen3.5-2B':        '2.0B',
+      'InternVL3-1B':      '1.0B',
+      'InternVL3-2B':      '2.0B',
+      'Ministral3-3B':     '3.0B',
+      'Gemma4-E2B (5.1B)': '5.1B'
     };
-    function renderTtiq(model) {
-      const cfg = ttiqData[model];
-      const list = document.getElementById('ttiqList');
-      list.innerHTML = '';
-      const scale = v => ((v - cfg.min) / (cfg.max - cfg.min)) * 100;
-      benchmarks.forEach((b, i) => {
-        const a = cfg.ttiq[i], v = cfg.vider[i], d = v - a;
-        const left = Math.min(scale(a), scale(v)), width = Math.abs(scale(v) - scale(a));
-        const row = document.createElement('div');
-        row.className = 'db-row' + (b === 'AVG' ? ' is-avg' : '');
-        row.innerHTML = `
-          <div class="db-label">${b}</div>
-          <div class="db-track">
-            <div class="db-axis"></div>
-            <div class="db-span" style="left:${left}%;width:${width}%"></div>
-            <div class="db-dot ttrv" style="left:${scale(a)}%"></div>
-            <div class="db-dot vider" style="left:${scale(v)}%"></div>
+
+    function drawDumbbell(rowsEl, axisEl, items, minV, maxV, ticks) {
+      const clampPct = v => Math.max(1, Math.min(99, ((v - minV) / (maxV - minV)) * 100));
+      const gridHtml = ticks.map(t => `<span class="db-gridline" style="left:${((t - minV) / (maxV - minV)) * 100}%"></span>`).join('');
+
+      rowsEl.innerHTML = items.map(it => {
+        const pBase = clampPct(it.base);
+        const pVid  = clampPct(it.vider);
+        const pRef  = clampPct(it.ref);
+        const left  = Math.min(pBase, pVid);
+        const width = Math.abs(pVid - pBase);
+        const delta = it.vider - it.base;
+        const dStr  = (delta >= 0 ? '+' : '−') + Math.abs(delta).toFixed(2);
+        return `
+          <div class="db-row${it.isSummary ? ' summary-row' : ''}" title="${it.tooltip || ''}">
+            <div class="db-name"><strong>${it.label}</strong>${it.sub ? `<small>${it.sub}</small>` : ''}</div>
+            <div class="db-plot">
+              ${gridHtml}
+              <span class="db-tick-mark" style="left:${pRef}%"></span>
+              <span class="db-span-line" style="left:${left}%;width:${width}%"></span>
+              <span class="db-node-base" style="left:${pBase}%"></span>
+              <span class="db-node-vider" style="left:${pVid}%"></span>
+            </div>
+            <div class="db-pair-val">${it.base.toFixed(2)} &rarr; <strong>${it.vider.toFixed(2)}</strong></div>
+            <div class="db-delta-val${delta < -1e-6 ? ' neg' : ''}">${dStr}</div>
           </div>
-          <div class="db-val">${v.toFixed(2)} <span class="${d>=0?'delta-pos':'delta-neg'}">(${d>=0?'+':''}${d.toFixed(2)})</span></div>`;
-        list.appendChild(row);
+        `;
+      }).join('');
+
+      axisEl.innerHTML = ticks.map(t => `<span style="left:${((t - minV) / (maxV - minV)) * 100}%">${t}</span>`).join('');
+    }
+
+    let activeDbModel = 'ALL';
+    const dbModelChips = document.getElementById('dbModelChips');
+    const dbChartRows  = document.getElementById('dbChartRows');
+    const dbAxisTicks  = document.getElementById('dbAxisTicks');
+    const mainTableBody = document.getElementById('mainTableBody');
+
+    function renderDbChips() {
+      dbModelChips.innerHTML = '';
+      ['ALL', ...table1Groups.map(g => g.backbone)].forEach(key => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'm-chip' + (activeDbModel === key ? ' active' : '');
+        b.textContent = key === 'ALL' ? 'All 6 backbones' : key;
+        b.addEventListener('click', () => {
+          activeDbModel = key;
+          renderDbChips();
+          renderMainDumbbell();
+        });
+        dbModelChips.appendChild(b);
       });
     }
-    document.querySelectorAll('#ttiqPills .sub-pill').forEach(p => {
-      p.addEventListener('click', () => {
-        document.querySelectorAll('#ttiqPills .sub-pill').forEach(x => x.classList.remove('active'));
-        p.classList.add('active');
-        renderTtiq(p.dataset.tm);
-      });
-    });
-    renderTtiq('Qwen3.5-0.8B');
 
-    /* Result Main Tabs */
-    document.querySelectorAll('#resultTabs .tab-btn').forEach(b => {
-      b.addEventListener('click', () => {
-        document.querySelectorAll('#resultTabs .tab-btn').forEach(x => x.classList.remove('active'));
-        b.classList.add('active');
-        const target = b.dataset.rtab;
-        ['main', 'ablation', 'ttiq', 'analysis'].forEach(id => {
-          document.getElementById('rtab-' + id).classList.toggle('hidden', id !== target);
+    function renderMainDumbbell() {
+      if (activeDbModel === 'ALL') {
+        const items = table1Groups.map(g => {
+          const pre = g.rows[0].vals[8], emft = g.rows[1].vals[8], ttrl = g.rows[2].vals[8], ttrv = g.rows[3].vals[8], vid = g.rows[4].vals[8];
+          return {
+            label: g.backbone.replace(' (5.1B)', ''),
+            sub: backboneMeta[g.backbone] || '',
+            ref: pre, base: ttrv, vider: vid,
+            tooltip: `${g.backbone} (8-benchmark AVG) — Pretrained: ${pre.toFixed(2)} | EM-FT: ${emft.toFixed(2)} | TTRL: ${ttrl.toFixed(2)} | TTRV: ${ttrv.toFixed(2)} | ViDeR: ${vid.toFixed(2)}`
+          };
+        });
+        const meanCol = rIdx => table1Groups.reduce((s, g) => s + g.rows[rIdx].vals[8], 0) / table1Groups.length;
+        items.push({
+          label: 'All 6 backbones',
+          sub: '',
+          ref: meanCol(0), base: meanCol(3), vider: meanCol(4),
+          isSummary: true,
+          tooltip: `Mean across all 6 backbones — Pretrained: ${meanCol(0).toFixed(2)} | TTRV: ${meanCol(3).toFixed(2)} | ViDeR: ${meanCol(4).toFixed(2)}`
+        });
+        drawDumbbell(dbChartRows, dbAxisTicks, items, 45, 80, [45, 55, 65, 75]);
+      } else {
+        const g = table1Groups.find(x => x.backbone === activeDbModel);
+        const items = benchMeta.map((bm, i) => ({
+          label: bm.name,
+          sub: bm.tag,
+          ref: g.rows[0].vals[i],
+          base: g.rows[3].vals[i],
+          vider: g.rows[4].vals[i],
+          tooltip: `${bm.name} (${g.backbone}) — Pretrained: ${g.rows[0].vals[i].toFixed(2)} | EM-FT: ${g.rows[1].vals[i].toFixed(2)} | TTRL: ${g.rows[2].vals[i].toFixed(2)} | TTRV: ${g.rows[3].vals[i].toFixed(2)} | ViDeR: ${g.rows[4].vals[i].toFixed(2)}`
+        }));
+        items.push({
+          label: 'All 8 benchmarks',
+          sub: '',
+          ref: g.rows[0].vals[8],
+          base: g.rows[3].vals[8],
+          vider: g.rows[4].vals[8],
+          isSummary: true,
+          tooltip: `8-benchmark AVG (${g.backbone}) — Pretrained: ${g.rows[0].vals[8].toFixed(2)} | EM-FT: ${g.rows[1].vals[8].toFixed(2)} | TTRL: ${g.rows[2].vals[8].toFixed(2)} | TTRV: ${g.rows[3].vals[8].toFixed(2)} | ViDeR: ${g.rows[4].vals[8].toFixed(2)}`
+        });
+        const allVals = items.flatMap(x => [x.ref, x.base, x.vider]);
+        const lo = Math.floor((Math.min(...allVals) - 4) / 10) * 10;
+        const hi = Math.ceil((Math.max(...allVals) + 4) / 10) * 10;
+        const step = Math.round((hi - lo) / 3);
+        drawDumbbell(dbChartRows, dbAxisTicks, items, lo, hi, [lo, lo + step, lo + step * 2, hi]);
+      }
+    }
+
+    function renderMainTable() {
+      mainTableBody.innerHTML = '';
+      table1Groups.forEach(g => {
+        const colMax = Array.from({ length: 9 }, (_, c) => Math.max(...g.rows.map(r => r.vals[c])));
+        g.rows.forEach((r, rIdx) => {
+          const tr = document.createElement('tr');
+          const classes = [];
+          if (rIdx === 0) classes.push('group-start', 'row-pretrained');
+          if (r.type === 'vider') classes.push('row-vider');
+          tr.className = classes.join(' ');
+          let cells = `<td>${r.method}</td>`;
+          r.vals.forEach((v, cIdx) => {
+            const isBest = Math.abs(v - colMax[cIdx]) < 1e-6;
+            const cls = [cIdx === 8 ? 'col-avg' : '', isBest ? 'best-val' : ''].filter(Boolean).join(' ');
+            cells += `<td class="${cls}">${v.toFixed(2)}</td>`;
+          });
+          tr.innerHTML = cells;
+          mainTableBody.appendChild(tr);
         });
       });
+    }
+
+    renderDbChips();
+    renderMainDumbbell();
+    renderMainTable();
+
+    /* ================= Pane 2: Components Interactive Bars + Switches ================= */
+    const compVariants = {
+      pre:    { qwen: 63.09, intern: 47.87, guided: false, weight: false },
+      only_p: { qwen: 64.25, intern: 58.97, guided: false, weight: false },
+      only_s: { qwen: 64.28, intern: 60.92, guided: true,  weight: true  },
+      no_occ: { qwen: 65.06, intern: 61.07, guided: false, weight: true  },
+      no_w:   { qwen: 64.82, intern: 61.78, guided: true,  weight: false },
+      vider:  { qwen: 65.88, intern: 62.63, guided: true,  weight: true  }
+    };
+    let curCompKey = 'vider';
+    const swGuided = document.getElementById('swGuided');
+    const swWeight = document.getElementById('swWeight');
+    const compBarsContainer = document.getElementById('compBarsContainer');
+
+    function renderCompBars() {
+      const c = compVariants[curCompKey];
+      const mean2 = (c.qwen + c.intern) / 2;
+      const rows = [
+        { label: 'Qwen3.5-0.8B',      sub: '8-benchmark avg', val: c.qwen,   tick: 64.25, min: 44, max: 70 },
+        { label: 'InternVL3-1B',      sub: '8-benchmark avg', val: c.intern, tick: 58.97, min: 44, max: 70 },
+        { label: 'Two-backbone mean', sub: '16 evaluations',  val: mean2,    tick: 61.61, min: 44, max: 70 },
+        { divider: true },
+        { label: 'Budget N = 20',     sub: 'default setting', val: 62.63,    tick: 59.04, min: 44, max: 70 },
+        { label: 'Budget N = 10',     sub: 'half unlabeled set', val: 61.08, tick: 59.04, min: 44, max: 70 }
+      ];
+
+      compBarsContainer.innerHTML = rows.map(r => {
+        if (r.divider) return `<div class="comp-divider"></div>`;
+        const wPct = Math.max(4, Math.min(100, ((r.val - r.min) / (r.max - r.min)) * 100));
+        const tPct = ((r.tick - r.min) / (r.max - r.min)) * 100;
+        return `
+          <div class="comp-row">
+            <div class="comp-row-label"><strong>${r.label}</strong><small>${r.sub}</small></div>
+            <div class="comp-track">
+              <div class="comp-fill" style="width:${wPct.toFixed(1)}%"></div>
+              <span class="comp-ref-tick" style="left:${tPct.toFixed(1)}%" title="Baseline tick: ${r.tick.toFixed(2)}"></span>
+            </div>
+            <div class="comp-val">${r.val.toFixed(2)}</div>
+          </div>
+        `;
+      }).join('');
+
+      document.querySelectorAll('#compVariantTabs .seg-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.cvar === curCompKey);
+      });
+      swGuided.classList.toggle('on', c.guided);
+      swWeight.classList.toggle('on', c.weight);
+    }
+
+    document.querySelectorAll('#compVariantTabs .seg-btn').forEach(b => {
+      b.addEventListener('click', () => {
+        curCompKey = b.dataset.cvar;
+        renderCompBars();
+      });
     });
 
-    /* ================= Qualitative Gallery Tabs ================= */
-    const qualItems = [
-      {
-        src: 'assets/first_case.png',
-        cap: '<strong>Prior-Driven Errors:</strong> On SEED, MME, CRPE, and CAPTURe, TTRV converges on plausible prior claims ("scissors have two handles", "common design in modern kitchens"), whereas ViDeR verifies visible objects, positions, and counts directly from the image.'
-      },
-      {
-        src: 'assets/second_case.png',
-        cap: '<strong>Ungrounded Shortcuts:</strong> On MathVerse, MathVista, RealWorldQA, and AI2D, both methods reach the right answer, but TTRV relies on contradictory text or fabricated rules while ViDeR grounds every step in the visual evidence.'
-      },
-      {
-        src: 'assets/fail-case-cropped.png',
-        cap: '<strong>Representative Failure Cases:</strong> ViDeR verifies reliance on visual evidence, but does not by itself enforce question semantics (e.g., character vs. actor on MME, or category constraints when counting on SEED)—highlighting a clear direction for future work.'
-      }
+    function syncFromSwitches(gOn, wOn) {
+      if (gOn && wOn) curCompKey = 'vider';
+      else if (!gOn && wOn) curCompKey = 'no_occ';
+      else if (gOn && !wOn) curCompKey = 'no_w';
+      else curCompKey = 'only_p';
+      renderCompBars();
+    }
+    swGuided.addEventListener('click', (e) => {
+      e.preventDefault();
+      syncFromSwitches(!swGuided.classList.contains('on'), swWeight.classList.contains('on'));
+    });
+    swWeight.addEventListener('click', (e) => {
+      e.preventDefault();
+      syncFromSwitches(swGuided.classList.contains('on'), !swWeight.classList.contains('on'));
+    });
+    renderCompBars();
+
+    /* ================= Pane 3: Interventions (Segmented Rank Bars + vs. TTIQ Dumbbell) ================= */
+    const intvStrategies = [
+      { name: 'ViDeR', sub: '= Guided occlusion', first: 13, second: 1, rest: 2, mean: '64.26% avg' },
+      { name: 'Random occlusion', sub: 'matched 60% mask', first: 2, second: 8, rest: 6, mean: '63.07% avg' },
+      { name: 'Whole-image blackout', sub: 'all-zero image', first: 0, second: 5, rest: 11, mean: '62.92% avg' },
+      { name: 'Gaussian noise', sub: 'global pixel noise', first: 1, second: 2, rest: 13, mean: '62.10% avg' }
     ];
-    document.querySelectorAll('#qualTabs .tab-btn').forEach(b => {
-      b.addEventListener('click', () => {
-        document.querySelectorAll('#qualTabs .tab-btn').forEach(x => x.classList.remove('active'));
-        b.classList.add('active');
-        const it = qualItems[parseInt(b.dataset.qtab, 10)];
-        document.getElementById('qualImg').src = it.src;
-        document.getElementById('qualCap').innerHTML = it.cap;
+    const intvStackList = document.getElementById('intvStackList');
+    intvStackList.innerHTML = intvStrategies.map(s => {
+      const seg = (cnt, bg, col) => cnt > 0
+        ? `<div class="intv-seg" style="width:${(cnt / 16) * 82}%;background:${bg};color:${col}">${cnt}</div>`
+        : '';
+      return `
+        <div class="intv-row">
+          <div class="intv-name"><strong>${s.name}</strong><small>${s.sub}</small></div>
+          <div class="intv-segs">
+            ${seg(s.first, '#75649B', '#ffffff')}
+            ${seg(s.second, '#c4b8de', '#241d36')}
+            ${seg(s.rest, '#ebe6f4', '#6b6380')}
+            <span class="intv-total">${s.first}/16 won &middot; ${s.mean}</span>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    const ttiqModels = {
+      'ttiq-qwen': {
+        pre:   [48.65, 56.33, 72.76, 74.43, 60.65, 64.35, 63.76, 63.81, 63.09],
+        ttiq:  [48.77, 58.08, 72.52, 74.89, 61.96, 64.49, 63.61, 66.29, 63.83],
+        vider: [51.16, 60.00, 73.80, 76.65, 63.66, 67.80, 64.53, 69.43, 65.88],
+        lo: 45, hi: 80, ticks: [45, 55, 65, 80]
+      },
+      'ttiq-intern': {
+        pre:   [28.59, 45.92, 50.22, 65.04, 43.66, 61.21, 46.86, 41.49, 47.87],
+        ttiq:  [40.78, 46.53, 67.43, 76.63, 58.03, 81.98, 55.72, 59.98, 60.89],
+        vider: [39.10, 55.10, 69.23, 78.87, 60.00, 77.76, 60.13, 60.85, 62.63],
+        lo: 25, hi: 85, ticks: [25, 45, 65, 85]
+      }
+    };
+
+    function renderTtiqDumbbell(mKey) {
+      const m = ttiqModels[mKey];
+      const items = benchMeta.map((bm, i) => ({
+        label: bm.name, sub: bm.tag,
+        ref: m.pre[i], base: m.ttiq[i], vider: m.vider[i],
+        tooltip: `${bm.name} — Pretrained: ${m.pre[i].toFixed(2)} | TTIQ: ${m.ttiq[i].toFixed(2)} | ViDeR: ${m.vider[i].toFixed(2)}`
+      }));
+      items.push({
+        label: 'All 8 benchmarks', sub: '',
+        ref: m.pre[8], base: m.ttiq[8], vider: m.vider[8],
+        isSummary: true,
+        tooltip: `8-benchmark AVG — Pretrained: ${m.pre[8].toFixed(2)} | TTIQ: ${m.ttiq[8].toFixed(2)} | ViDeR: ${m.vider[8].toFixed(2)}`
+      });
+      drawDumbbell(document.getElementById('ttiqChartRows'), document.getElementById('ttiqAxisTicks'), items, m.lo, m.hi, m.ticks);
+    }
+
+    document.querySelectorAll('#intvModeChips .m-chip').forEach(ch => {
+      ch.addEventListener('click', () => {
+        document.querySelectorAll('#intvModeChips .m-chip').forEach(x => x.classList.remove('active'));
+        ch.classList.add('active');
+        const mode = ch.dataset.imode;
+        const isStrat = mode === 'strategies';
+        document.getElementById('intvStrategyView').classList.toggle('hidden', !isStrat);
+        document.getElementById('intvDumbbellView').classList.toggle('hidden', isStrat);
+        if (!isStrat) renderTtiqDumbbell(mode);
+      });
+    });
+
+    /* ================= Result Section Tab Switching ================= */
+    document.querySelectorAll('#resTabs .seg-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#resTabs .seg-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const target = btn.dataset.rtab;
+        ['main', 'interventions', 'ablations', 'figures'].forEach(id => {
+          document.getElementById('rtab-' + id).classList.toggle('hidden', id !== target);
+        });
       });
     });
 
@@ -2388,7 +2870,10 @@
       navigator.clipboard.writeText(text).then(() => {
         copyBibBtn.textContent = '✓ Copied';
         copyBibBtn.classList.add('copied');
-        setTimeout(() => { copyBibBtn.textContent = 'Copy BibTeX'; copyBibBtn.classList.remove('copied'); }, 1800);
+        setTimeout(() => {
+          copyBibBtn.textContent = 'Copy BibTeX';
+          copyBibBtn.classList.remove('copied');
+        }, 1800);
       });
     });
 
@@ -2402,7 +2887,9 @@
       });
     });
     lightbox.addEventListener('click', () => lightbox.classList.remove('open'));
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') lightbox.classList.remove('open'); });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') lightbox.classList.remove('open');
+    });
   </script>
 </body>
 </html>
