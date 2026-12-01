@@ -1,0 +1,11 @@
+training:
+  seed: 0
+  epochs: 2
+  train_examples: 20
+  prompts_per_batch: 4
+  minibatch_prompts: 1
+  max_prompt_tokens: 7524
+  max_new_tokens: 1024
+  learning_rate: 5.0e-7
+  kl_coefficient: 0.001
+  clip_ratio: 0.2

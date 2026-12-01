@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ViDeR"
+version = "0.1.0"
+description = "Visual-Dependence Reward for multimodal test-time reinforcement learning"
+requires-python = ">=3.11"
+dependencies = [
+    "torch==2.11.0",
+    "transformers==5.12.1",
+    "filelock",
+    "numpy",
+    "Pillow",
+    "PyYAML>=6",
+    "word2number==1.1",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8", "pyarrow"]
+benchmarks = ["pyarrow", "torchvision", "accelerate", "timm", "einops", "sentencepiece", "protobuf"]
+
+[tool.setuptools]
+packages = ["vider"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "SIM"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["scripts", "vider"]

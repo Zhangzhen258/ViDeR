@@ -1,0 +1,8 @@
+votes_per_prompt: 32
+training_slots: 16
+occlusion_ratio: 0.6
+weight_delta: 1.0e-6
+min_scoreable: 2
+backfill: false
+require_answer_span: false
+temperature: 1.0
