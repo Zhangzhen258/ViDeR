@@ -1,23 +1,24 @@
 <div align="center">
-
-# ViDeR: Same Answer, Different Evidence
-### Visual Dependence Rewards for Test-Time Reinforcement Learning
-
-[![arXiv](https://img.shields.io/badge/arXiv-2611.40308-75649B.svg)](https://arxiv.org/abs/2611.40308)
-[![Project Page](https://img.shields.io/badge/Project%20Page-ViDeR-58487d.svg)](https://zhangzhen258.github.io/ViDeR/)
-
-**Zhen Zhang**<sup>1,\*</sup>, **Wenfang Sun**<sup>2,\*</sup>, **Cheng Li**<sup>3</sup>, **Le Wu**<sup>1,†</sup>, **Hefei Xu**<sup>1</sup>, **Yingjun Du**<sup>2</sup>, **Min Hou**<sup>1</sup>, **Cees G. M. Snoek**<sup>2</sup>
-
-<sup>1</sup>Hefei University of Technology &nbsp;·&nbsp; <sup>2</sup>University of Amsterdam &nbsp;·&nbsp; <sup>3</sup>Jianghuai Advance Technology Center  
-<sup>\*</sup>Equal contribution &nbsp;·&nbsp; <sup>†</sup>Corresponding author
-
+  <h1>ViDeR: Same Answer, Different Evidence</h1>
+  <h3>Visual Dependence Rewards for Test-Time Reinforcement Learning</h3>
+  <p>
+    <a href="https://arxiv.org/abs/2611.40308"><img src="https://img.shields.io/badge/arXiv-2611.40308-75649B.svg" alt="arXiv" /></a>
+    <a href="https://zhangzhen258.github.io/ViDeR/"><img src="https://img.shields.io/badge/Project%20Page-ViDeR-58487d.svg" alt="Project Page" /></a>
+  </p>
+  <p>
+    <strong>Zhen Zhang</strong><sup>1,*</sup>, <strong>Wenfang Sun</strong><sup>2,*</sup>, <strong>Cheng Li</strong><sup>3</sup>, <strong>Le Wu</strong><sup>1,&dagger;</sup>, <strong>Hefei Xu</strong><sup>1</sup>, <strong>Yingjun Du</strong><sup>2</sup>, <strong>Min Hou</strong><sup>1</sup>, <strong>Cees G. M. Snoek</strong><sup>2</sup>
+  </p>
+  <p>
+    <sup>1</sup>Hefei University of Technology &nbsp;&middot;&nbsp; <sup>2</sup>University of Amsterdam &nbsp;&middot;&nbsp; <sup>3</sup>Jianghuai Advance Technology Center<br />
+    <sup>*</sup>Equal contribution &nbsp;&middot;&nbsp; <sup>&dagger;</sup>Corresponding author
+  </p>
 </div>
 
 ---
 
 ## Overview
 
-Consensus-based test-time reinforcement learning rewards responses solely by final-answer agreement, treating visually grounded reasoning and language-prior shortcuts identically. **ViDeR** augments answer consensus with a response-specific measure of sensitivity to visual evidence: it accumulates each response's reasoning-token attention to locate and black out the top-$\rho\%$ attended image patches while preserving surrounding context, teacher-forces the *same* response under the original and occluded images to measure attention-weighted token likelihood drop, and modulates answer-frequency rewards—requiring **no answer labels, no region annotations, and no extra rollouts**.
+Consensus-based test-time reinforcement learning rewards responses solely by final-answer agreement, treating visually grounded reasoning and language-prior shortcuts identically. **ViDeR** augments answer consensus with a response-specific measure of sensitivity to visual evidence: it accumulates each response's reasoning-token attention to locate and black out the top-&rho;% attended image patches while preserving surrounding context, teacher-forces the *same* response under the original and occluded images to measure attention-weighted token likelihood drop, and modulates answer-frequency rewards—requiring **no answer labels, no region annotations, and no extra rollouts**.
 
 ## Installation
 
