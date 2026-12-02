@@ -132,8 +132,9 @@
       color: var(--muted);
       font-size: 13.5px;
       font-weight: 500;
-      padding: 6px 11px;
+      padding: 6px 9.5px;
       border-radius: 7px;
+      white-space: nowrap;
       transition: all 0.16s ease;
     }
     .nav-links a:hover, .nav-links a.active {
@@ -144,6 +145,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
+      flex-shrink: 0;
     }
     .nav-btn {
       font-size: 13px;
@@ -153,6 +155,7 @@
       border-radius: 8px;
       border: 1px solid var(--line);
       background: #fff;
+      white-space: nowrap;
       transition: all 0.16s ease;
     }
     .nav-btn:hover {
@@ -160,7 +163,7 @@
       color: var(--accent-deep);
       background: var(--vider-tint);
     }
-    @media (max-width: 900px) {
+    @media (max-width: 960px) {
       .nav-links { display: none; }
     }
 
@@ -497,16 +500,16 @@
       position: relative;
       border-radius: 10px;
       overflow: hidden;
-      background: #14111d;
+      background: #f7f6fb;
       line-height: 0;
-      border: 1px solid rgba(117, 100, 155, 0.14);
+      border: 1px solid var(--line);
     }
     .video-frame video {
       width: 100%;
       height: auto;
       display: block;
       max-height: 540px;
-      background: #14111d;
+      background: #f7f6fb;
     }
     .video-caption {
       margin-top: 12px;
