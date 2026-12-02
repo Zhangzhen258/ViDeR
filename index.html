@@ -160,7 +160,7 @@
       color: var(--accent-deep);
       background: var(--vider-tint);
     }
-    @media (max-width: 820px) {
+    @media (max-width: 900px) {
       .nav-links { display: none; }
     }
 
@@ -454,6 +454,90 @@
       .kpi-strip { grid-template-columns: 1fr; }
       .kpi-item { border-right: 0; border-bottom: 1px solid var(--line); }
       .kpi-item:last-child { border-bottom: 0; }
+    }
+
+    /* Promotional Overview Video Section */
+    .video-section {
+      padding: 12px 0 54px;
+      background: var(--bg);
+    }
+    .video-wrap {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .video-head {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .video-head h2 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: 1.72rem;
+      font-weight: 600;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+    .video-head::after {
+      content: '';
+      display: block;
+      width: 44px;
+      height: 2.5px;
+      border-radius: 99px;
+      background: var(--accent);
+      margin: 10px auto 0;
+    }
+    .video-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+    .video-frame {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #14111d;
+      line-height: 0;
+      border: 1px solid rgba(117, 100, 155, 0.14);
+    }
+    .video-frame video {
+      width: 100%;
+      height: auto;
+      display: block;
+      max-height: 540px;
+      background: #14111d;
+    }
+    .video-caption {
+      margin-top: 12px;
+      padding: 0 4px 2px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 16px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+    .video-caption strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .video-meta-link {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+    .video-meta-link:hover {
+      color: var(--accent-deep);
+      text-decoration: underline;
+    }
+    @media (max-width: 640px) {
+      .video-section { padding: 8px 0 40px; }
+      .video-card { padding: 10px; }
     }
 
     /* Editorial Sections & Bands */
@@ -1664,6 +1748,7 @@
         <span>ViDeR</span>
       </a>
       <nav class="nav-links" aria-label="Main navigation">
+        <a href="#video">Video</a>
         <a href="#abstract">Abstract</a>
         <a href="#motivation">Motivation</a>
         <a href="#method">Method</a>
@@ -1717,6 +1802,10 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
             Code (GitHub)
           </a>
+          <a class="btn" href="#video">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            Video
+          </a>
           <a class="btn" href="#results">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
             Results
@@ -1762,6 +1851,29 @@
             <div class="kpi-num">20</div>
             <div class="kpi-label">Unlabeled Examples</div>
             <div class="kpi-sub">Zero answer labels, zero region annotations, fixed &rho; = 60% everywhere</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Promotional Overview Video -->
+    <section class="video-section" id="video">
+      <div class="container">
+        <div class="video-wrap">
+          <div class="video-head">
+            <h2>Overview Video</h2>
+          </div>
+          <div class="video-card">
+            <div class="video-frame">
+              <video id="promoVideo" autoplay muted loop playsinline controls preload="metadata" aria-label="ViDeR overview promotional video">
+                <source src="assets/vider_promo.mp4" type="video/mp4" />
+                Your browser does not support HTML5 video. <a href="assets/vider_promo.mp4">Download the video</a>.
+              </video>
+            </div>
+            <div class="video-caption">
+              <span><strong>Overview Video:</strong> A 95-second visual walkthrough of ViDeR&mdash;contrasting answer-consensus shortcuts against attention-guided visual evidence verification during test-time RL.</span>
+              <a class="video-meta-link" href="assets/vider_promo.mp4" target="_blank" rel="noopener">Open MP4 ↗</a>
+            </div>
           </div>
         </div>
       </div>
